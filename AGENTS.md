@@ -25,7 +25,7 @@
 - **Regra rígida de Git/GitHub no trabalho:**
   - **Nunca** usar o `gh` CLI ou tokens corporativos (`michel-ferraz_sefazes`) para criar ou publicar repositórios deste portfólio.
   - Todos os repositórios pessoais devem ter `user.name = ferrazmichel`, `user.email = ferrazmichel@gmail.com` e remote apontando para `https://ferrazmichel@github.com/ferrazmichel/<repo>.git` com `credential.https://github.com.helper` local configurado para `--user ferrazmichel` (mantendo `michel-ferraz_sefazes` como conta ativa global).
-  - Skills globais operacionais no Antigravity (Windows PowerShell e macOS/Linux Bash): `/sync-repos` (sincronização multi-PC) e `/painel-usd` (receitas em `data/receitas_portfolio.json`, câmbio, Apify ao vivo e uptime dos 18 alvos).
+  - Skills globais operacionais no Antigravity (Windows PowerShell e macOS/Linux Bash): `/sync-repos` (sincronização multi-PC), `/painel-usd` (receitas em `data/receitas_portfolio.json`, câmbio, Apify ao vivo e uptime dos 18 alvos) e `/plano-hoje` (análise do plano ativo, próximos passos do dia com textos prontos e checagem de pendências externas).
 - **Estilo do negócio desejado:**
   - Produtos digitais 100% *self-service* (sem reuniões de venda, sem atendimento manual em WhatsApp, sem operação artesanal recorrente).
   - Distribuição embutida (marketplaces com busca própria ou SEO programático de cauda longa em inglês), evitando depender de presença em câmera ou tráfego pago desde o dia 1.
