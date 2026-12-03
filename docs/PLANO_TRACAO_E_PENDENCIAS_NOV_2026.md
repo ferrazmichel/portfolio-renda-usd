@@ -85,9 +85,9 @@
 
 | ID | Frente | Ação Prática | Responsável | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **TR-13** | ShopPulse | Instalar a versão publicada direto da Chrome Web Store em perfil limpo, testar em 2 lojas Shopify e confirmar abertura do checkout Dodo Payments (`$15/mês` e `$120/ano`) | Usuário | 🔄 *(02/12 — **Dodo Payments APROVADA** [`Live payments are now enabled`] ✅; 2 checkouts ao vivo [`$15/mo` e `$120/yr`] testados e validados com Chave de licença automática + CORS de `live.dodopayments.com/licenses/validate` verificado [`HTTP 200`]; pacote **`v1.0.1`** enviado para análise na Chrome Web Store em `02/12` com publicação automática marcada [`Revisão pendente`]; assim que a CWS publicar a `v1.0.1`, testar em 1 loja Shopify, fechar `TR-13` ✅ e lançar no Product Hunt `TR-15`)* |
+| **TR-13** | ShopPulse | Instalar a versão publicada direto da Chrome Web Store em perfil limpo, testar em 2 lojas Shopify e confirmar abertura do checkout Dodo Payments (`$15/mês` e `$120/ano`) | Usuário | ✅ *(03/12 — `v1.0.1` publicada na Chrome Web Store e testada de ponta a ponta em `allbirds.com` [`weareallbirds.myshopify.com`]; upgrade no popup abre ao vivo o checkout da Dodo Payments com Apple Pay, Google Pay, Cartão e Chave de licença automática; `TR-15` Product Hunt liberado!)* |
 | **TR-14** | ShopPulse | Cadastrar gratuitamente no **AlternativeTo** (como alternativa leve e privada ao *Koala Inspector* e *PPSPY*) e no **SaaSHub** | IA (textos) + Usuário (cadastro) | ✅ *(26/11 + 01/12 — SaaSHub aprovado e verificado como `ShopPulse by Michel Ferraz` em 01/12 com 3 screenshots, pricing e detalhes completos; AlternativeTo submetido como `ShopPulse` com 4 alternativas e ainda em fila gratuita)* |
-| **TR-15** | ShopPulse | Preparar copy, tagline e primeiro comentário e publicar lançamento gratuito no **Product Hunt** | IA (kit PH) + Usuário (publicar) | ⬜ |
+| **TR-15** | ShopPulse | Preparar copy, tagline e primeiro comentário e publicar lançamento gratuito no **Product Hunt** | IA (kit PH) + Usuário (publicar) | ✅ *(03/12 — lançamento completo agendado no Product Hunt como Maker `@ferrazmichel` com 3 screenshots, `Free Options`, tags `Chrome Extensions` / `E-Commerce` / `Marketing`, link Chrome Web Store + `shoppulse-docs` e `First comment` fixado; entra no ar amanhã `04/12` às `05:01 BRT` [`12:01am PT`] por 24h — acompanhar e responder comentários durante o dia)* |
 | **TR-16** | ShopPulse | Fazer **3 a 5 contribuições úteis** (sem spam) em **`r/shopify`, `r/ecommerce` e `r/PPC`** mirando os primeiros **50–100 usuários ativos e 5–10 avaliações 5★** | IA (textos) + Usuário (interação) | ⬜ *(02/12 — `r/shopify` e `r/ecommerce` exigem conta com **≥ 30 dias** no AutoModerator [`r/ecommerce` também proíbe links externos], liberando só em `26/12/2026` para `u/ai-and-mcp-developer`; foco imediato vai para **Product Hunt `TR-15`** após CWS `v1.0.1` + comunidades abertas menores [`r/chrome_extensions`, `r/ShopifyeCommerce`, `r/PPC`, Shopify Community] até 26/12)* |
 
 ### Fase 3 — Sinais Iniciais Orgânicos para `HomeEnergyCalcs` (Dias 8–14)
@@ -388,7 +388,7 @@ Would love feedback on the `mcp_summary` output format and any other US regulato
 ## 8. Material Pronto — Fase 2 (`TR-15` — Lançamento do ShopPulse no Product Hunt)
 
 > [!IMPORTANT]
-> **Pré-requisito antes de publicar:** a **Dodo Payments** já está **aprovada e ao vivo** ✅ (checkouts `$15/mo` e `$120/yr` testados). Falta apenas a **Chrome Web Store publicar a versão `v1.0.1`** (enviada em `02/12`, atualmente em *Revisão pendente* com publicação automática), garantindo que visitantes vindos do Product Hunt baixem a versão já integrada com a Dodo Payments.
+> **Pré-requisitos 100% cumpridos (`03/12/2026`):** a **Dodo Payments** está ao vivo ✅ (Apple Pay, Google Pay, Cartão e Chave de licença automática) e a **Chrome Web Store já publicou a `v1.0.1`** ✅ (testada em loja real). Tudo liberado para lançar ou agendar no Product Hunt!
 
 - **Onde lançar:** https://www.producthunt.com/posts/new
 - **Name:** `ShopPulse`
