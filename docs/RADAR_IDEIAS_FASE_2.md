@@ -70,6 +70,44 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 
 ---
 
+## Ideia F — Projeto ML #1 (Prioridade #1 de Ciência de Dados): FMCSA "Chameleon Carrier" & Freight Fraud Risk Scorer
+
+> Aprovada pelo usuário em **04/12/2026** como **prioridade #1** das iniciativas de Machine Learning do portfólio.
+
+- **Dor real nos EUA:** fraude de frete (*double brokering*, roubo de identidade de transportadora) e **"Chameleon Carriers"** — transportadoras que recebem multa grave, acidente ou ordem *Out-of-Service* e reabrem com um novo número USDOT/MC "limpo", reaproveitando telefone, endereço, responsáveis e frota. Estimativas do setor apontam perdas de **centenas de milhões de dólares por ano** para corretores (*brokers*), embarcadores e 3PLs.
+- **Preço validado no mercado (pesquisa de 04/12/2026):**
+  - **Carrier Assure:** plano Premium de **US\$ 149/mês** (1 usuário).
+  - **eCarrierCheck:** plano Advanced a partir de **US\$ 100/mês**.
+  - **Carrier411 / Highway / RMIS:** contratos anuais enterprise de centenas a milhares de dólares/mês.
+- **Por que não existe *cold start*:** os microdados federais públicos em `data.transportation.gov` (mesma base já integrada no Actor #3 `fmcsa-carrier-safety-mcp`) oferecem milhões de registros de *census* de transportadoras **e rótulos históricos reais (`y`)**: revogações involuntárias de autoridade, ordens *Out-of-Service*, taxas de acidentes/falhas em inspeção e cancelamentos de apólice BIPD.
+- **Fosso de Ciência de Dados:**
+  - Classificador **LightGBM/CatBoost calibrado**, treinado *offline* com validação temporal (sem *data leakage*), estimando a probabilidade de revogação/fraude futura.
+  - **Grafo de Resolução de Entidades** ligando telefones, endereços normalizados, responsáveis, VINs e razão caminhões/motoristas a transportadoras recentemente revogadas ou penalizadas.
+  - **Explicabilidade SHAP:** *Fraud & Revocation Risk Score (`0–100`)* + **Top 3 Red Flags** por transportadora.
+  - Inferência em CPU com índice pré-computado (custo de infraestrutura próximo de zero).
+- **Distribuição e monetização *self-service*:**
+  - Extensão Chrome MV3 (*read-only*) para checagem em 1 clique em *load boards* / FMCSA SAFER.
+  - Páginas de SEO programático por USDOT/MC + API.
+  - Assinatura de **US\$ 29–39/mês via Dodo Payments** (já aprovada ✅) — apenas **10 a 14 assinantes** geram **US\$ 350–500/mês** de MRR.
+
+---
+
+## Ideia G — Projeto ML #2 (2ª Onda de Ciência de Dados): App Nativo Shopify — Customer Churn, Next-Order Window & Return-Abuse Scorer
+
+> Aprovada pelo usuário em **04/12/2026** como **segunda onda** das iniciativas de Machine Learning (após a Ideia F).
+
+- **Dor real nos EUA:** lojistas DTC na Shopify com `500 a 50.000` clientes desperdiçam margem enviando cupons iguais para todos e perdem dinheiro com *serial returners* (clientes com alta propensão a devolução/reembolso).
+- **Por que a engenharia de features escala:** o schema GraphQL da Shopify é 100% padronizado (`Orders`, `Refunds`, `Customers`), permitindo gerar features automaticamente após a instalação (intervalo entre compras, tendência de ticket, sensibilidade a cupom, razão de itens devolvidos).
+- **Modelagem:**
+  - Modelos probabilísticos **BG/NBD + Gamma-Gamma** para lojas menores.
+  - **Survival Analysis / LightGBM + SHAP** para lojas maiores.
+  - Tags automáticas no cliente via Shopify/Klaviyo: `VIP Churn Risk`, `Due to Reorder 7d`, `High Return-Abuse Risk`.
+- **Baixo risco de suporte (*low blame*):** o output é segmentação de marketing e alerta de risco — um falso positivo não compromete o caixa como uma previsão errada de compra de estoque.
+- **Economia da Shopify App Store (2026):** inscrição única de **US\$ 19** no Partner Program, **0% de revenue share nos primeiros US\$ 1.000.000** acumulados (lifetime) e cobrança nativa via *Managed Pricing* a **US\$ 19–49/mês** — **12 a 20 lojas** atingem a meta.
+- **Contraponto:** exige OAuth da Shopify, webhooks obrigatórios de GDPR e banco leve para sincronizar pedidos (mais engenharia de plataforma que uma extensão Chrome).
+
+---
+
 ## Tabela de Atividades (Pesquisas Paralelas da IA)
 
 | Pesquisa / Estudo | Objetivo | Status |
@@ -78,3 +116,5 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 | Auditar concorrentes da Chrome Web Store p/ Shopify (Ideia B) | Verificar reclamações em reviews 1–3 estrelas de extensões atuais | ✅ Implementado como Projeto #4 (`shopify-pixel-catalog-inspector`) |
 | Mapear top programas PartnerStack/Reditus abertos ao Brasil (Ideia C) | Avaliar comissão recorrente e termos de busca sem gigantes | ⬜ |
 | Avaliar viabilidade de dados do Capítulo 99 na API USITC HTS (Ideia D1) | Conferir estrutura atual de tarifas adicionais 2026 para eventual Projeto #3 | ✅ Implementado como Projeto #3 / Actor #4 (`usitc-hts-tariff-mcp`) |
+| Estudo de viabilidade comercial de ML/DL para portfólio solo (Ideias F e G) | Mapear nichos pagantes sem cold-start, custo GPU zero e distribuição embutida | ✅ Concluído em 04/12/2026 (prioridade #1: FMCSA ML; #2: Shopify ML) |
+| Fase 0 de Ciência de Dados do Projeto ML #1 (FMCSA Fraud & Chameleon Scorer) | Mapear datasets Socrata completos, definir target `y` sem leakage, EDA e PoC LightGBM + Grafo | ⬜ |
