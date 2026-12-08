@@ -72,7 +72,7 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 
 ## Ideia F — Projeto ML #1 (Prioridade #1 de Ciência de Dados): FMCSA "Chameleon Carrier" & Freight Fraud Risk Scorer
 
-> Aprovada pelo usuário em **04/12/2026** como **prioridade #1** das iniciativas de Machine Learning do portfólio.
+> Aprovada pelo usuário em **04/12/2026** como **prioridade #1** inicial de ML. **Atualização 08/12/2026 (Fase 0 concluída — NO-GO para SaaS de ML puro):** após 3 iterações empíricas em microdados FMCSA (estudo arquivado em `ferrazmichel/fmcsa-fraud-ml-poc`), ao controlar por atividade real em rodovia (`insp_pre_cnt >= 1`), a discriminação de segurança caiu de `0.8388` para `0.6542–0.7099` e a revogação OOT para `0.5918`. O sinal de **Shared VIN (`1.88x` mais revogações)** ficou documentado como regra determinística explicável, mas o portfólio pivotou em 08/12/2026 para a **Ideia G (ML #2 Shopify)**.
 
 - **Dor real nos EUA:** fraude de frete (*double brokering*, roubo de identidade de transportadora) e **"Chameleon Carriers"** — transportadoras que recebem multa grave, acidente ou ordem *Out-of-Service* e reabrem com um novo número USDOT/MC "limpo", reaproveitando telefone, endereço, responsáveis e frota. Estimativas do setor apontam perdas de **centenas de milhões de dólares por ano** para corretores (*brokers*), embarcadores e 3PLs.
 - **Preço validado no mercado (pesquisa de 04/12/2026):**
@@ -94,10 +94,11 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 
 ## Ideia G — Projeto ML #2 (2ª Onda de Ciência de Dados): App Nativo Shopify — Customer Churn, Next-Order Window & Return-Abuse Scorer
 
-> Aprovada pelo usuário em **04/12/2026** como **segunda onda** das iniciativas de Machine Learning (após a Ideia F).
+> **Promovida a Prioridade #1 ativa de ML em 08/12/2026** (após arquivamento do ML #1 FMCSA como No-Go na Fase 0). Fase 0 de Ciência de Dados especificada em `shopify-retention-ml-poc/docs/SPEC_POC_SHOPIFY_ML.md`.
 
 - **Dor real nos EUA:** lojistas DTC na Shopify com `500 a 50.000` clientes desperdiçam margem enviando cupons iguais para todos e perdem dinheiro com *serial returners* (clientes com alta propensão a devolução/reembolso).
 - **Por que a engenharia de features escala:** o schema GraphQL da Shopify é 100% padronizado (`Orders`, `Refunds`, `Customers`), permitindo gerar features automaticamente após a instalação (intervalo entre compras, tendência de ticket, sensibilidade a cupom, razão de itens devolvidos).
+- **Arquitetura Zero-PII (vantagem competitiva na revisão da Shopify App Store 2026):** usar `read_all_orders` + **Protected Customer Data Nível 1** sem armazenar nomes, e-mails, telefones ou endereços fora da Shopify — apenas IDs internos (`customer_id`, `order_id`), timestamps, SKUs, quantidades, descontos e `refunds`. Os scores e *Top Red Flags* SHAP são gravados de volta em **Shopify Customer/Order Metafields + Tags** para acionar Shopify Flow, Shopify Email e Klaviyo.
 - **Modelagem:**
   - Modelos probabilísticos **BG/NBD + Gamma-Gamma** para lojas menores.
   - **Survival Analysis / LightGBM + SHAP** para lojas maiores.
@@ -117,4 +118,5 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 | Mapear top programas PartnerStack/Reditus abertos ao Brasil (Ideia C) | Avaliar comissão recorrente e termos de busca sem gigantes | ⬜ |
 | Avaliar viabilidade de dados do Capítulo 99 na API USITC HTS (Ideia D1) | Conferir estrutura atual de tarifas adicionais 2026 para eventual Projeto #3 | ✅ Implementado como Projeto #3 / Actor #4 (`usitc-hts-tariff-mcp`) |
 | Estudo de viabilidade comercial de ML/DL para portfólio solo (Ideias F e G) | Mapear nichos pagantes sem cold-start, custo GPU zero e distribuição embutida | ✅ Concluído em 04/12/2026 (prioridade #1: FMCSA ML; #2: Shopify ML) |
-| Fase 0 de Ciência de Dados do Projeto ML #1 (FMCSA Fraud & Chameleon Scorer) | Mapear datasets Socrata completos, definir target `y` sem leakage, EDA e PoC LightGBM + Grafo | ⬜ |
+| Fase 0 de Ciência de Dados do Projeto ML #1 (FMCSA Fraud & Chameleon Scorer) | Mapear datasets Socrata completos, definir target `y` sem leakage, EDA e PoC LightGBM + Grafo | ✅ Concluído em 08/12/2026 (No-Go p/ ML puro; arquivado em `ferrazmichel/fmcsa-fraud-ml-poc`) |
+| Fase 0 de Ciência de Dados do Projeto ML #2 (Shopify Churn, Next-Order & Return-Risk) | Validar BG/NBD + LightGBM + SHAP em OOT sobre histórico transacional (Zero-PII) | 🔄 Em andamento (`shopify-retention-ml-poc`) |
