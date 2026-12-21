@@ -15,3 +15,4 @@ Desktop.ini
 .env.*
 *.pem
 *.key
+client_secret_*.json
