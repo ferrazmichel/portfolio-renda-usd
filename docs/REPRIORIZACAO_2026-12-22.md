@@ -42,7 +42,7 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 | Produto | Preço | Janela | Status |
 |---|---|---|---|
 | **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | Script e anúncio prontos em [`products/etsy-1099-contractor-tracker/`](../products/etsy-1099-contractor-tracker/) |
-| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | A construir |
+| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | Script e anúncio prontos em [`products/etsy-quarterly-tax-estimator/`](../products/etsy-quarterly-tax-estimator/) |
 | Pacote A+B | US\$ 19,99 | — | Após B |
 | Depois de abril: produtos perenes (limpeza, HVAC job costing, Shopify profit) | US\$ 24–39 | ano todo | Backlog |
 
