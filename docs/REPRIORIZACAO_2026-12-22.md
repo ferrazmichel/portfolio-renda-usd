@@ -63,6 +63,7 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 
 ### P3 — Ajustes rápidos e congelamento
 
+- **Status 22/12 (P3):** títulos/descrições reposicionados e bloco "teste em 1 clique + custo" no topo do README de 7 Actors (commit `20a6683` em `us-public-data-actors`). O Actor de 1099 ficou de fora até a matriz estadual ser auditada. Falta: rebuild na Apify e checar se o OSHA tem `DOL_API_KEY` configurada (sem ela, o usuário precisa da própria chave e desiste). Preço por consulta adiado: com uso ~0, preço não é o gargalo.
 - **8 Actors atuais (374 visitas → 1 run):** o gargalo é a página. Renomear títulos/SEO para termos de busca ("API", "Scraper", "Leads"), colocar exemplo de input pronto para rodar no topo do README e cobrar por consulta (US\$ 0,02–0,05) em vez de por linha nos Actors de consulta pontual (HTS, 1099, EPA, OSHA). Depois disso, **congelar** — nenhum Actor novo de dados de governo.
 - **ShopPulse:** adicionar licença vitalícia US\$ 29–39 na Dodo; encerrar prospecção manual.
 - **HomeEnergyCalcs:** apenas corrigir erros factuais (botão de crédito solar de 30% encerrado após 2025, dados EIA defasados) e automatizar atualização das tarifas. Sem novas páginas nem divulgação.
