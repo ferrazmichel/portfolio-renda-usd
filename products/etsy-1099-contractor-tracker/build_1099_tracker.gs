@@ -58,6 +58,8 @@ function buildTracker() {
   // Copies inherit the file locale; a Brazilian account would otherwise ship pt_BR dates and decimals.
   ss.setSpreadsheetLocale('en_US');
   ss.setSpreadsheetTimeZone('America/New_York');
+  // Comma-delimited formulas fail to parse unless the en_US locale is committed first.
+  SpreadsheetApp.flush();
   const start = ss.getSheets()[0].setName('START HERE');
   const dash = ss.insertSheet('Dashboard');
   const con = ss.insertSheet('Contractors');
@@ -71,10 +73,12 @@ function buildTracker() {
   buildContractors_(con, pay);
   buildPayments_(pay, con);
   buildSummary_(sum);
-  buildDashboard_(dash, con);
   buildW9_(w9);
   buildStart_(start);
   loadSampleData_(con, pay);
+  // Charts infer series from existing values, so build the dashboard after the sample data.
+  SpreadsheetApp.flush();
+  buildDashboard_(dash, con);
 
   ss.setActiveSheet(start);
   Logger.log('Done: ' + ss.getUrl());
