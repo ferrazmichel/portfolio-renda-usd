@@ -7,10 +7,10 @@ const CFG = {
   ssWageBase: 192300, // SSA contribution and benefit base for 2027
   mileageRate: 0.76, // latest IRS rate (Jul–Dec 2026); 2027 rate not published yet
   dueDates: [
-    new Date(2027, 3, 15),
-    new Date(2027, 5, 15),
-    new Date(2027, 8, 15),
-    new Date(2028, 0, 18), // Jan 15, 2028 is a Saturday and Jan 17 is MLK Day
+    [2027, 4, 15],
+    [2027, 6, 15],
+    [2027, 9, 15],
+    [2028, 1, 18], // Jan 15, 2028 is a Saturday and Jan 17 is MLK Day
   ],
   incomeRows: 1000,
   expenseRows: 2000,
@@ -108,10 +108,10 @@ function buildSettings_(ss, sh) {
     ['Home office square feet (simplified method)', 0,
       '$5 per sq ft, up to 300 sq ft. Leave 0 if you do not use part of your home regularly and exclusively ' +
       'for business.', 'HOME_SQFT'],
-    ['Q1 estimated payment due', CFG.dueDates[0], 'Income earned Jan 1 – Mar 31.', 'Q1_DUE'],
-    ['Q2 estimated payment due', CFG.dueDates[1], 'Income earned Apr 1 – May 31.', 'Q2_DUE'],
-    ['Q3 estimated payment due', CFG.dueDates[2], 'Income earned Jun 1 – Aug 31.', 'Q3_DUE'],
-    ['Q4 estimated payment due', CFG.dueDates[3],
+    ['Q1 estimated payment due', dateSerial_(...CFG.dueDates[0]), 'Income earned Jan 1 – Mar 31.', 'Q1_DUE'],
+    ['Q2 estimated payment due', dateSerial_(...CFG.dueDates[1]), 'Income earned Apr 1 – May 31.', 'Q2_DUE'],
+    ['Q3 estimated payment due', dateSerial_(...CFG.dueDates[2]), 'Income earned Jun 1 – Aug 31.', 'Q3_DUE'],
+    ['Q4 estimated payment due', dateSerial_(...CFG.dueDates[3]),
       'Income earned Sep 1 – Dec 31. For tax year 2026 use: Apr 15, Jun 15, Sep 15, 2026 and Jan 15, 2027.',
       'Q4_DUE'],
   ];
@@ -193,7 +193,7 @@ function buildScheduleC_(ss, sh) {
   styleHeader_(sh.getRange(3, 1, 1, 3));
   sh.setFrozenRows(3);
 
-  const yr = (s) => `${s}!$A:$A,">="&DATE(TAX_YEAR,1,1),${s}!$A:$A,"<="&DATE(TAX_YEAR,12,31)`;
+  const yr = (s) => `${s}!$A:$A,">="&DATE(TAX_YEAR,1,1),${s}!$A:$A,"<"&DATE(TAX_YEAR+1,1,1)`;
   const inc = (type) => `=SUMIFS(Income!$D:$D,Income!$E:$E,"${type}",${yr('Income')})`;
   const exp = (cat) => `SUMIFS(Expenses!$G:$G,Expenses!$E:$E,"${cat}",${yr('Expenses')})`;
   const at = {};
@@ -463,7 +463,7 @@ function buildStart_(sh) {
 }
 
 function loadSampleData_(inc, exp, mil, qt) {
-  const d = (m, day) => new Date(CFG.taxYear, m - 1, day);
+  const d = (m, day) => dateSerial_(CFG.taxYear, m, day);
   const income = [
     [d(1, 15), 'Acme Outdoor Co.', 'Brand identity project', 3200, INCOME_TYPES[0], '1099-NEC'],
     [d(1, 28), 'Stripe payouts', 'Template shop sales', 1450, INCOME_TYPES[0], '1099-K'],
@@ -532,6 +532,11 @@ function styleHeader_(range) {
 function ensureRows_(sh, total) {
   const max = sh.getMaxRows();
   if (max < total) sh.insertRowsAfter(max, total - max);
+}
+
+// Sheets date serial (days since 1899-12-30); a JS Date would shift a day between script and sheet time zones.
+function dateSerial_(y, m, d) {
+  return (Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 86400000;
 }
 
 function fillFormulas_(sh, col, rows, fn) {

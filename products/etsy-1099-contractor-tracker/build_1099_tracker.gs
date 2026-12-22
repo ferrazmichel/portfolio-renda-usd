@@ -6,7 +6,7 @@ const CFG = {
   taxYear: 2026,
   fedThreshold: 2000,
   backupRate: 0.24,
-  deadline: new Date(2027, 1, 1), // Jan 31, 2027 is a Sunday
+  deadline: [2027, 2, 1], // Jan 31, 2027 is a Sunday
   contractorRows: 200,
   paymentRows: 1500,
 };
@@ -94,7 +94,7 @@ function buildSettings_(ss, sh) {
     ["Your state's 1099-NEC threshold (optional)", '',
       'Some states require their own filing, sometimes at a lower amount. Check your state revenue department and enter it here; leave blank to ignore.'],
     ['Backup withholding rate', CFG.backupRate, 'Applies when a payee does not provide a TIN (Form W-9).'],
-    ['1099-NEC deadline (to contractors and IRS)', CFG.deadline,
+    ['1099-NEC deadline (to contractors and IRS)', dateSerial_(...CFG.deadline),
       'Jan 31, 2027 falls on a Sunday, so the deadline is Monday, Feb 1, 2027.'],
   ];
   sh.getRange(3, 1, rows.length, 3).setValues(rows);
@@ -130,7 +130,7 @@ function buildContractors_(sh, pay) {
   sh.getRange(2, 1, n, 10).setBackground(COLORS.input);
   sh.getRange(2, 11, n, 8).setBackground(COLORS.calc);
 
-  const yearFilter = 'Payments!$A:$A,">="&DATE(TAX_YEAR,1,1),Payments!$A:$A,"<="&DATE(TAX_YEAR,12,31)';
+  const yearFilter = 'Payments!$A:$A,">="&DATE(TAX_YEAR,1,1),Payments!$A:$A,"<"&DATE(TAX_YEAR+1,1,1)';
   const corp = (r) => `OR(C${r}="C Corporation",C${r}="S Corporation",C${r}="LLC taxed as C or S Corp")`;
   fillFormulas_(sh, 11, n, (r) =>
     `=IF(A${r}="","",SUMIFS(Payments!$C:$C,Payments!$B:$B,$A${r},${yearFilter}))`);
@@ -244,6 +244,7 @@ function buildDashboard_(sh, con) {
     .setChartType(Charts.ChartType.BAR)
     .addRange(con.getRange(`A1:A${last}`))
     .addRange(con.getRange(`L1:L${last}`))
+    .setNumHeaders(1)
     .setOption('title', 'Reportable payments by contractor')
     .setOption('legend', { position: 'none' })
     .setOption('colors', ['#1f3a5f'])
@@ -340,7 +341,7 @@ function buildStart_(sh) {
 }
 
 function loadSampleData_(con, pay) {
-  const d = (m, day) => new Date(CFG.taxYear, m - 1, day);
+  const d = (m, day) => dateSerial_(CFG.taxYear, m, day);
   const contractors = [
     ['Jordan Rivera', 'Rivera Design Studio', 'Individual / Sole proprietor', 'SSN', '4821', 'TX',
       'jordan@example.com', 'Received', d(1, 5), d(1, 9)],
@@ -385,6 +386,11 @@ function styleHeader_(range) {
 function ensureRows_(sh, total) {
   const max = sh.getMaxRows();
   if (max < total) sh.insertRowsAfter(max, total - max);
+}
+
+// Sheets date serial (days since 1899-12-30); a JS Date would shift a day between script and sheet time zones.
+function dateSerial_(y, m, d) {
+  return (Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 86400000;
 }
 
 function fillFormulas_(sh, col, rows, fn) {
