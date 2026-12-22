@@ -4,6 +4,8 @@
 
 Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.md`](../etsy-1099-contractor-tracker/LISTING.md)), usando um **novo projeto** em script.google.com com o conteúdo de [`build_quarterly_tax_tracker.gs`](build_quarterly_tax_tracker.gs) e executando `buildTracker`.
 
+**Link de entrega (validado em 22/12/2026):** https://docs.google.com/spreadsheets/d/13Q0qfiYwz6dsnCTMEwY1NwCTatIAilQNMij43eITZU4/copy — não publicar fora do PDF de entrega.
+
 **Valores esperados com os dados de exemplo (conferência):**
 
 | Onde | Campo | Valor esperado |

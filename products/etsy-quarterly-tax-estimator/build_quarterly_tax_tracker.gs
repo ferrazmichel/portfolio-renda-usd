@@ -344,7 +344,7 @@ function buildQuarterly_(ss, sh) {
     .setFontColor('#555555');
 
   [360, 150, 120, 140, 130, 120, 120, 150].forEach((w, i) => sh.setColumnWidth(i + 1, w));
-  sh.getRange('C5:C11').setFontColor('#555555').setWrap(true);
+  sh.getRange('C5:C11').setFontColor('#555555').setWrapStrategy(SpreadsheetApp.WrapStrategy.OVERFLOW);
   protectCalc_(sh.getRange(14, 2, calcs.length, 1));
   return { first: first, last: first + 3 };
 }
