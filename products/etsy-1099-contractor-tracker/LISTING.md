@@ -8,6 +8,8 @@
 4. O log mostra a URL da planilha criada no seu Drive. Conferir as abas e os casos de exemplo (tabela abaixo).
 5. Compartilhar a planilha como **"Qualquer pessoa com o link: Leitor"** e trocar o final da URL `/edit...` por **`/copy`**. Testar o link numa janela anônima.
 
+**Link de entrega (validado em 22/12/2026):** https://docs.google.com/spreadsheets/d/1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU/copy — não publicar fora do PDF de entrega.
+
 Como o script é *standalone*, a planilha entregue não carrega código — o comprador não vê pedido de autorização.
 
 **Resultado esperado dos dados de exemplo (conferência):**

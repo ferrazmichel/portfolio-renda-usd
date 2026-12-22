@@ -239,18 +239,37 @@ function buildDashboard_(sh, con) {
     .setBorder(true, true, true, true, true, true, '#c5cfdc', SpreadsheetApp.BorderStyle.SOLID);
   sh.setColumnWidth(1, 320);
   sh.setColumnWidth(2, 160);
+  buildBox1Chart_(sh);
+}
+
+// Visible table + chart: hidden helper columns would not be plotted by default.
+function buildBox1Chart_(sh) {
+  const last = CFG.contractorRows + 1;
+  const top = 13;
+  sh.getRange(top, 1, 1, 2).setValues([['Contractors needing a 1099-NEC', 'Box 1 amount']]);
+  styleHeader_(sh.getRange(top, 1, 1, 2));
+  sh.getRange(top + 1, 1).setFormula(
+    `=IFERROR(FILTER({Contractors!A2:A${last},Contractors!O2:O${last}},LEFT(Contractors!N2:N${last},3)="YES"),` +
+    `"No 1099-NEC forms required yet")`);
+  sh.getRange(top + 1, 2, CFG.contractorRows, 1).setNumberFormat('$#,##0.00');
 
   const chart = sh.newChart()
     .setChartType(Charts.ChartType.BAR)
-    .addRange(con.getRange(`A1:A${last}`))
-    .addRange(con.getRange(`L1:L${last}`))
+    .addRange(sh.getRange(top, 1, CFG.contractorRows + 1, 2))
     .setNumHeaders(1)
-    .setOption('title', 'Reportable payments by contractor')
+    .setOption('title', '1099-NEC Box 1 by contractor')
     .setOption('legend', { position: 'none' })
     .setOption('colors', ['#1f3a5f'])
     .setPosition(3, 4, 0, 0)
     .build();
   sh.insertChart(chart);
+}
+
+// One-off: refresh the dashboard of an already-shared sheet so its /copy link stays the same.
+function updateExistingDashboard() {
+  const sh = SpreadsheetApp.openById('1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU').getSheetByName('Dashboard');
+  sh.getCharts().forEach((c) => sh.removeChart(c));
+  buildBox1Chart_(sh);
 }
 
 function buildW9_(sh) {
