@@ -59,6 +59,7 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 - Preço: US\$ 3–5 por 1.000 lojas analisadas. Deploy via repositório Git no Apify Console (sem instalação local).
 - É a versão self-service da "lista curada" que as agências não responderam.
 - **Critério de corte:** < 10 usuários externos em 45 dias após publicação.
+- **Status 22/12:** código pronto em `us-public-data-actors/actors/shopify-store-tech-stack-audit` (commit `6ea03ea`), 6 testes passando e smoke test ao vivo OK (gorjana, allbirds, brooklinen, ruggable). Lê os Web Pixels da Shopify, então encontra IDs de Meta/GA4/Google Ads/Pinterest que detectores por script não veem. Cobra só lojas Shopify confirmadas (evento `store-analyzed`). Falta: `apify push` (PC de casa) e configurar monetização.
 
 ### P3 — Ajustes rápidos e congelamento
 
