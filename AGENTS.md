@@ -1,8 +1,8 @@
 # AGENTS.md — Contexto Permanente do Portfólio de Renda Online em Dólar
 
 > **Leia este arquivo antes de propor qualquer nova ação, pesquisa ou projeto neste portfólio.**  
-> Última atualização: 25/11/2026.  
-> **Guia ativo do ciclo atual (Tração & Distribuição — 21 dias):** [`docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md`](docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md)
+> Última atualização: 22/12/2026.  
+> **Prioridades vigentes:** [`docs/REPRIORIZACAO_2026-12-22.md`](docs/REPRIORIZACAO_2026-12-22.md) (prevalece sobre `visao-estrategica-2026-12-15.md` e sobre o plano de tração de nov/2026).
 
 ---
 
@@ -20,7 +20,7 @@
 ## 2. Perfil Operacional e Restrições do Usuário
 
 - **Tempo disponível:**
-  - **Dias úteis (trabalho na SEFAZ-ES):** 1 a 2 horas livres por dia (ambiente corporativo com restrições de instalação local — esta máquina Windows corporativa não possui Python, Node.js ou `npm` instalados, e o `gh` CLI está autenticado na conta corporativa `michel-ferraz_sefazes`).
+  - **Dias úteis (contrato PJ com a SEFAZ-ES — Michel não é servidor público):** 1 a 2 horas livres por dia (ambiente corporativo com restrições de instalação local — esta máquina Windows corporativa não possui Python, Node.js ou `npm` instalados, e o `gh` CLI está autenticado na conta corporativa `michel-ferraz_sefazes`).
   - **Finais de semana e feriados (casa):** blocos maiores para executar código localmente, testar em runtime, registrar domínios/contas pessoais e fazer `git push` / deploy na conta pessoal **`ferrazmichel`**.
 - **Regra rígida de Git/GitHub no trabalho:**
   - **Nunca** usar o `gh` CLI ou tokens corporativos (`michel-ferraz_sefazes`) para criar ou publicar repositórios deste portfólio.
@@ -31,7 +31,7 @@
   - Distribuição embutida (marketplaces com busca própria ou SEO programático de cauda longa em inglês), evitando depender de presença em câmera ou tráfego pago desde o dia 1.
 - **Conformidade funcional e legal:**
   - Manter todos os projetos 100% desvinculados de temas da administração tributária estadual do ES ou de qualquer recurso/dado interno do trabalho.
-  - Antes de escalar faturamento ou abrir estrutura jurídica específica, o usuário deve validar o enquadramento tributário/estatutário compatível com seu cargo público (ex.: recebimento em PF via Carnê-Leão vs. estrutura sem vedação estatutária de gerência societária).
+  - Michel atua como **PJ contratado** (sem vedação estatutária). Antes de escalar faturamento, validar com contador: cláusulas de exclusividade do contrato PJ e se a receita do exterior entra em PF (Carnê-Leão) ou na PJ existente (CNAE compatível).
 
 ---
 

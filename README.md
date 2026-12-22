@@ -33,6 +33,8 @@ Priorizamos **constância/recorrência e probabilidade de evolução**, e não v
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | [`AGENTS.md`](AGENTS.md) | Contexto permanente, regras de GitHub pessoal/corporativo e divisão de papéis IA vs. usuário |
+| [`docs/REPRIORIZACAO_2026-12-22.md`](docs/REPRIORIZACAO_2026-12-22.md) | **Prioridades vigentes:** Etsy (planilhas fiscais EUA), Actor Shopify Tech Stack, ajustes e cortes |
+| [`products/etsy-1099-contractor-tracker/`](products/etsy-1099-contractor-tracker/) | Produto A da Etsy: script de geração da planilha (Apps Script) e textos do anúncio |
 | [`docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md`](docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md) | **Guia ativo (21 dias):** diagnóstico de receita, política de canais e checklist completo de conferências e divulgação (`TR-01` a `TR-19`) |
 | [`docs/ESTRATEGIA_E_ESTUDO_MERCADO_2026.md`](docs/ESTRATEGIA_E_ESTUDO_MERCADO_2026.md) | Estudo completo de 19/11/2026: matemática do dólar, armadilhas descartadas, comparativo das 5 trilhas e escolha dos 2 projetos |
 | [`docs/KIT_DISTRIBUICAO_MCP.md`](docs/KIT_DISTRIBUICAO_MCP.md) | Fichas em inglês, snippets MCP e controle de submissões da suíte de 8 Actors nos diretórios |

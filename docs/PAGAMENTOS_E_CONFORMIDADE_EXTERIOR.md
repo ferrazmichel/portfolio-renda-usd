@@ -39,12 +39,13 @@
 
 ---
 
-## 3. Pontos de Atenção Tributária e Estatutária (Servidor Público)
+## 3. Pontos de Atenção Tributária e Contratual (PJ)
 
 1. **Imposto de Renda sobre rendimentos do exterior (Pessoa Física):**
    - Recebimentos do exterior em CPF estão sujeitos à tributação mensal obrigatória (**Carnê-Leão Web** na Receita Federal) conforme tabela progressiva vigente, ou regras específicas se estruturados em PJ. Não deixar acumular meses sem apuração.
-2. **Estatuto do Servidor Público Estadual (SEFAZ-ES):**
-   - Regimes estatutários em geral **permitem** receitas de direitos autorais, software/conteúdo digital próprio ou participação como sócio **cotista não administrador**, mas **vedam** exercer gerência/administração de sociedade privada (inclusive MEI costuma ser vedado ou incompatível com estatutos estaduais por caracterizar empresário individual/administração).
-   - **Recomendação prática:** confirmar no estatuto dos servidores do ES (LC 46/1994 e normas internas da SEFAZ-ES) antes de abrir qualquer CNPJ; no início, operando em PF, manter todos os temas dos projetos **100% fora de tributação estadual / operações de fiscalização do ES** (ex.: dados ambientais/trabalhistas dos EUA e calculadoras de energia residencial dos EUA não possuem qualquer interseção com o cargo).
+2. **Contrato PJ com a SEFAZ-ES (atualizado em 22/12/2026 — Michel não é servidor público):**
+   - Não há estatuto de servidor aplicável. Conferir no contrato PJ eventuais cláusulas de exclusividade, não concorrência ou propriedade intelectual.
+   - Avaliar com contador se as vendas ao exterior entram na PJ existente (CNAE compatível com software/produto digital; exportação pode ter tratamento tributário favorável) ou em PF via Carnê-Leão.
+   - Manter os projetos **100% fora de temas de tributação estadual do ES** e sem uso de recursos/dados do contrato.
 3. **Separação total de infraestrutura:**
    - Nunca guardar tokens pessoais, chaves de API de projetos pessoais ou repositórios de negócio em máquinas ou contas da instituição. Usar a máquina do trabalho apenas no tempo livre permitido e para leitura/pesquisa/edição em conta pessoal segregada, realizando testes de produção e transações financeiras em equipamento pessoal.
