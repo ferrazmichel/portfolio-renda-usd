@@ -55,6 +55,9 @@ const STATES = [
 
 function buildTracker() {
   const ss = SpreadsheetApp.create(CFG.title);
+  // Copies inherit the file locale; a Brazilian account would otherwise ship pt_BR dates and decimals.
+  ss.setSpreadsheetLocale('en_US');
+  ss.setSpreadsheetTimeZone('America/New_York');
   const start = ss.getSheets()[0].setName('START HERE');
   const dash = ss.insertSheet('Dashboard');
   const con = ss.insertSheet('Contractors');
