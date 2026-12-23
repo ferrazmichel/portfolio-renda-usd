@@ -67,7 +67,13 @@ Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.m
 
 Mesmo modelo do produto A, com o título *Your 2027 Quarterly Tax Estimator* e o link `/copy` desta planilha.
 
+- **Canva editável (Muse):** https://www.canva.com/design/DAHefG7dbaI/qNq0LMEkeMs4uvmoE3uoMA/edit
+- **PDF final pronto para upload (v2):** `../etsy-entrega-final-2026-12-23/v2-final/B-delivery-PDF-final.pdf`
+
 ## 4. Imagens (5–7)
+
+- **Canva editável (Muse):** https://www.canva.com/design/DAHee0Plle8/0cRsoHx8SFGQFx2yjaJhTQ/edit
+- **PNGs 2000×2000 prontos para upload (v2):** `../etsy-entrega-final-2026-12-23/v2-final/B-imagens/B1..B7`
 
 1. Capa: Dashboard (set aside % + próximo pagamento + gráfico) com selo "2027 Ready · Google Sheets".
 2. Quarterly Taxes: as 4 parcelas com datas e status.

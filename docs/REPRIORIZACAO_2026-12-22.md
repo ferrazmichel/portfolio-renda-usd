@@ -41,8 +41,8 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 
 | Produto | Preço | Janela | Status |
 |---|---|---|---|
-| **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | Script revisado (Nível 1) + 45 testes (`products/tests/`) + link `/copy` público ativo; falta rodar `updateExistingSheet` e testar PDF do Muse em janela anônima |
-| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | Script revisado (Nível 1) + 50 testes (`products/tests/`) + link `/copy` público ativo; falta rodar `updateExistingSheet`, conferir milhagem IRS 2027 e testar PDF em janela anônima |
+| **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | ✅ Validado (Nível 1 + 45 testes + `v2-final` + PDF testado em janela anônima); **liberado para publicar** |
+| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | ✅ Validado (Nível 1 + 50 testes + `v2-final` + PDF testado em janela anônima); **liberado para publicar** (atualizar milhagem 2027 quando IRS publicar) |
 | Pacote A+B | US\$ 19,99 | — | Após B |
 | Depois de abril: produtos perenes (limpeza, HVAC job costing, Shopify profit) | US\$ 24–39 | ano todo | Backlog |
 
@@ -82,9 +82,9 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 | Data | Entrega | Responsável |
 |---|---|---|
 | 22/12 | Script do produto A + textos do anúncio | Copilot ✅ |
-| 23–26/12 | Abrir loja Etsy + Payoneer (caminho crítico; teto R\$ 107 autorizado) | Michel 🔄 (em andamento) |
-| 23–30/12 | Auditoria fiscal/fórmulas + 95 testes automatizados (`products/tests/`) + `updateExistingSheet` nos links `/copy` | Agente ✅ (código/testes) + Michel ⬜ (executar update) |
-| 23/12–03/01 | Receber 14 PNGs + 2 PDFs + links Canva do Muse, conferir prints pós-Nível 1 e testar PDFs em janela anônima | Muse + Agente + Michel 🔄 |
+| 23/12 | Abrir loja Etsy + Payoneer (caminho crítico; teto R\$ 107 autorizado) | Michel ✅ |
+| 23/12 | Auditoria fiscal/fórmulas Nível 1 + 95 testes + `updateExistingSheet` nos 2 links `/copy` | Agente + Michel ✅ |
+| 23/12 | Pacote `v2-final` (2 PDFs com botão real + 14 PNGs 2000×2000) + links Canva + teste dos 2 PDFs em janela anônima | Agente + Muse + Michel ✅ |
 | 04–05/01 | **Publicar produto A** | Michel (com ok) |
 | 06–08/01 | Publicar produto B | Michel (com ok) |
 | até 15/01 | Actor Shopify Tech Stack publicado | Copilot + Michel |

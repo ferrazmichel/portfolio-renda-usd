@@ -66,9 +66,14 @@ Como o script é *standalone*, a planilha entregue não carrega código — o co
 - Título: *Your 2026 1099-NEC Contractor Tracker*
 - Botão grande: **CLICK HERE TO MAKE YOUR COPY** → link `/copy`
 - 3 passos: (1) clique e faça login no Google; (2) clique em *Make a copy*; (3) abra a aba *START HERE*.
-- Rodapé: *Questions? Message us on Etsy.*
+- Rodapé: *Questions? Message us on Etsy.* + aviso organizacional (sem aconselhamento fiscal).
+- **Canva editável (Muse):** https://www.canva.com/design/DAHefF2BpRc/zMGfiW6TrcFBksRGbnnSwQ/edit
+- **PDF final pronto para upload (v2):** `../etsy-entrega-final-2026-12-23/v2-final/A-delivery-PDF-final.pdf`
 
 ## 4. Imagens (5–7, 2000×2000 ou 4:3)
+
+- **Canva editável (Muse):** https://www.canva.com/design/DAHee24REVQ/geAZfgkPBCFTXRH-2czj_g/edit
+- **PNGs 2000×2000 prontos para upload (v2):** `../etsy-entrega-final-2026-12-23/v2-final/A-imagens/A1..A7`
 
 1. Capa: notebook com o Dashboard + selo "Updated for the 2026 $2,000 rule" + "Google Sheets · Instant Download".
 2. Contractors com as colunas "Federal 1099-NEC?" e "Next action" em destaque.
