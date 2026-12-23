@@ -1,13 +1,38 @@
 # Radar de Ideias — Fase 2 e Pesquisa Paralela
 
-> Este documento preserva todas as oportunidades levantadas em **19/11/2026** que **não foram escolhidas para o arranque inicial** apenas para manter foco e disciplina nos Projetos #1 e #2. A IA pode aprofundar pesquisas aqui em paralelo durante os blocos do dia útil.
+> Este documento consolida todas as oportunidades futuras levantadas desde **19/11/2026** (incluindo a shortlist de distribuição embutida em [`ideias-distribuicao-embutida.md`](ideias-distribuicao-embutida.md) e o backlog perene de [`ESTUDO_ETSY_PLANILHAS_EUA.md`](ESTUDO_ETSY_PLANILHAS_EUA.md)). **Revisado e limpo em 23/12/2026** após o lançamento das prioridades P1 (Etsy `TaxSheetStudioCo`) e P2 (`shopify-store-tech-stack-audit` na Apify Store).
 
 ---
 
-## Regra de Ouro de Foco
-**Não criar código nem contas novas para ideias deste radar** até que:
-1. O Projeto #1 (`us-public-data-actors`) tenha pelo menos **2 Actors publicados e testados** na Apify Store; e
-2. O Projeto #2 (`us-home-energy-calcs`) esteja **publicado em domínio `.com` próprio**, indexado no Google Search Console e com as rotas dos 50 estados + DC no ar.
+## Regra de Ouro de Foco (atualizada em 23/12/2026)
+**Não iniciar código nem abrir novas contas/frentes a partir deste radar até os checkpoints reais de tração:**
+1. **13/01/2027 (21 dias Etsy):** verificar visualizações/cliques dos 3 anúncios da `TaxSheetStudioCo` (critério `< 300` visualizações/anúncio).
+2. **06/02/2027 (45 dias Etsy + Actor Shopify):** verificar vendas/favoritos qualificados na Etsy e usuários externos no `shopify-store-tech-stack-audit` (critério `< 10` usuários externos).
+
+Pesquisa **zero-código** (validação de demanda, concorrência e keywords) é permitida em blocos livres, desde que não atrase manutenção ou divulgação dos ativos já no ar.
+
+---
+
+## Mapa Consolidado do Radar (23/12/2026)
+
+| Grupo | Ideia / Frente | Origem | Status | Próxima condição / Motivo |
+| :--- | :--- | :--- | :--- | :--- |
+| **Graduadas (já executadas)** | **Ideia A** — Loja Etsy EUA (`TaxSheetStudioCo`: A, B e Bundle A+B) | Radar 19/11 | ✅ Em produção (23/12) | Acompanhar checkpoints 13/01 e 06/02 |
+| **Graduadas (já executadas)** | **Ideia B** — Extensão Chrome Shopify (`ShopPulse`) | Radar 19/11 | ✅ Em produção (passivo) | Sem outreach ativo; P3 eventual licença vitalícia Dodo |
+| **Graduadas (já executadas)** | **Ideia D1/D2** — Actors HTS (`#4`) e 1099-NEC (`#5`) + Produto A Etsy | Radar 19/11 | ✅ Em produção | Actors de governo congelados; foco no Produto A Etsy |
+| **Graduadas (já executadas)** | **Shortlist #1 (16/12)** — Actor comercial Shopify (`shopify-store-tech-stack-audit`) | Pesquisa 16/12 | ✅ Em produção (23/12) | Acompanhar checkpoint 06/02 (`< 10` usuários externos) |
+| **Vivas — Fila prioritária pós-Etsy** | **Planilhas perenes Etsy EUA (US\$ 24–39):** Cleaning Business, HVAC/Electrical/Handyman Job Costing, Shopify/TikTok Shop Profit & Landed Cost, Airbnb Co-Host Schedule E, Etsy Seller Finance & Fees | Estudo Etsy + Pesquisa 16/12 | ⬜ Pausada (backlog pós-abril) | Reaproveita loja `TaxSheetStudioCo` + Payoneer; validar keywords/concorrência real só se Etsy tracionar até 06/02 |
+| **Vivas — Aguardando validação profunda** | **Ideia G (ML #2) / Shortlist #2:** App Nativo Shopify (Churn/Next-Order/Return-Abuse *ou* versão simplificada de auditoria interna de tracking/pixels) | Radar 08/12 + Pesquisa 16/12 | ⬜ Pausada (sem pasta local) | Maior teto de MRR (0% rev-share até US\$ 1M), mas exige 40–80h (OAuth/billing/review). Só codar após waitlist/keywords validadas pós-06/02 |
+| **Vivas — Aguardando validação profunda** | **Shortlist #4 (16/12):** Repacotar 2–3 Actors prontos (HTS, USAspending, SEC) em **MCPize / RapidAPI** | Pesquisa 16/12 | ⬜ Pausada | Baixo esforço (~4–8h), custo quase zero; teste de canal pago fora da Apify após 06/02 |
+| **Vivas — Aguardando validação profunda** | **Shortlist #8 (16/12):** Extensão VS Code para Oracle/SQL | Pesquisa 16/12 | ⬜ Pausada | Forte domínio técnico de Michel; validar reviews negativos de concorrentes (VS Code não processa pagamento) |
+| **Vivas — Condicional Apify** | **Pivô FMCSA Lead-Gen** (lista de transportadoras novas) | Repriorização 22/12 | ⬜ Condicional | Só explorar se o Actor Shopify provar conversão paga na Apify Store |
+| **Frente separada (BRL)** | **Ideia E** — `controle_orcamento` (*FinançasCloud*) | Repositório paralelo | ⬜ Desacoplada | Mercado Brasil em reais (B2C); não misturar com o foco USD |
+| **Descartadas / Rebaixadas** | **Ideia F** — FMCSA Fraud & Chameleon ML #1 (`fmcsa-fraud-ml-poc`) | Radar 04/12 | ❌ Descartada (08/12) | PoC provou AUC fraco (`0,59–0,71`) ao controlar atividade real em rodovia (No-Go) |
+| **Descartadas / Rebaixadas** | **Ideia C** — Diretório B2B com SEO programático + afiliados SaaS | Radar 19/11 | ❌ Descartada (23/12) | Risco elevado após *spam update* do Google (8–9/12) que derrubou `HomeEnergyCalcs` |
+| **Descartadas / Rebaixadas** | **Scrapers pesados na Apify** (Etsy, TikTok Shop, Trustpilot) | Repriorização 22/12 | ❌ Descartada (22/12) | Alta demanda, mas manutenção contínua inviável para portfólio solo |
+| **Descartadas / Rebaixadas** | **Shortlist #5 e #10 (16/12):** 2ª Extensão Chrome B2B e Pack Gumroad para agências | Pesquisa 16/12 | ❌ Descartada (23/12) | Mesmo público que deu 0 respostas no outreach do `ShopPulse` |
+| **Descartadas / Rebaixadas** | **Shortlist #9 (16/12):** Template Notion financeiro | Pesquisa 16/12 | ❌ Descartada (23/12) | Distribuição orgânica fraca sem audiência (só 50/8.943 criadores fazem ≥ US\$ 100/mês) |
+| **Descartadas / Rebaixadas** | **Shortlist #6 e #7 (16/12):** Templates n8n e Plugin Figma de data-viz | Pesquisa 16/12 | ❌ Descartada (23/12) | n8n exige 3 gratuitos aprovados e puxa suporte; Figma carece de vantagem em design |
 
 ---
 
@@ -36,7 +61,9 @@
 
 ---
 
-## Ideia C — Diretório Hiper-Nichado B2B com SEO Programático + Afiliados SaaS
+## Ideia C — Diretório Hiper-Nichado B2B com SEO Programático + Afiliados SaaS *(❌ Descartada em 23/12/2026)*
+
+> **Motivo do descarte (23/12/2026):** após o *spam update* do Google em 8–9/12/2026 derrubar o `HomeEnergyCalcs`, abrir um novo domínio baseado em SEO programático tem risco desproporcional e retorno lento demais para a meta atual. Mantido apenas como registro histórico.
 
 - **Por que tem excelente margem:** Você não vende nem suporta software próprio — monetiza conectando compradores B2B a softwares recorrentes.
 - **Fontes de receita empilhadas:**
@@ -92,9 +119,9 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 
 ---
 
-## Ideia G — Projeto ML #2 (2ª Onda de Ciência de Dados): App Nativo Shopify — Customer Churn, Next-Order Window & Return-Abuse Scorer
+## Ideia G — Projeto ML #2 (2ª Onda de Ciência de Dados): App Nativo Shopify — Customer Churn, Next-Order Window & Return-Abuse Scorer *(⬜ Pausada até 06/02/2027)*
 
-> **Promovida a Prioridade #1 ativa de ML em 08/12/2026** (após arquivamento do ML #1 FMCSA como No-Go na Fase 0). Fase 0 de Ciência de Dados especificada em `shopify-retention-ml-poc/docs/SPEC_POC_SHOPIFY_ML.md`.
+> **Promovida a Prioridade #1 ativa de ML em 08/12/2026** (após arquivamento do ML #1 FMCSA como No-Go na Fase 0). **Atualização 23/12/2026:** pausada antes da criação do repositório/código para proteger o foco em Etsy (P1) e Actor Shopify (P2). Caso seja retomada após 06/02/2027, avaliar lado a lado com o ângulo mais enxuto de **App Shopify de auditoria interna de tracking/pixels** (`Shortlist #2` de `ideias-distribuicao-embutida.md`) e exigir validação prévia de keywords/waitlist.
 
 - **Dor real nos EUA:** lojistas DTC na Shopify com `500 a 50.000` clientes desperdiçam margem enviando cupons iguais para todos e perdem dinheiro com *serial returners* (clientes com alta propensão a devolução/reembolso).
 - **Por que a engenharia de features escala:** o schema GraphQL da Shopify é 100% padronizado (`Orders`, `Refunds`, `Customers`), permitindo gerar features automaticamente após a instalação (intervalo entre compras, tendência de ticket, sensibilidade a cupom, razão de itens devolvidos).
@@ -113,10 +140,14 @@ Dois nichos detectados na pesquisa de dores de pequenas empresas americanas em 2
 
 | Pesquisa / Estudo | Objetivo | Status |
 | :--- | :--- | :--- |
-| Mapear palavras-chave e concorrência na Etsy EUA (Ideia A) | Identificar 10 sub-nichos de planilhas B2B/1099 com menor oferta e ticket ≥ US\$ 15 | ✅ Concluído em [`docs/ESTUDO_ETSY_PLANILHAS_EUA.md`](ESTUDO_ETSY_PLANILHAS_EUA.md) |
+| Mapear palavras-chave e concorrência na Etsy EUA (Ideia A) | Identificar sub-nichos de planilhas B2B/1099 com menor oferta e ticket sustentável | ✅ Concluído em [`docs/ESTUDO_ETSY_PLANILHAS_EUA.md`](ESTUDO_ETSY_PLANILHAS_EUA.md) e lançado em `TaxSheetStudioCo` (23/12) |
 | Auditar concorrentes da Chrome Web Store p/ Shopify (Ideia B) | Verificar reclamações em reviews 1–3 estrelas de extensões atuais | ✅ Implementado como Projeto #4 (`shopify-pixel-catalog-inspector`) |
-| Mapear top programas PartnerStack/Reditus abertos ao Brasil (Ideia C) | Avaliar comissão recorrente e termos de busca sem gigantes | ⬜ |
+| Mapear top programas PartnerStack/Reditus abertos ao Brasil (Ideia C) | Avaliar comissão recorrente e termos de busca sem gigantes | ❌ Descartado em 23/12/2026 (risco SEO pós-spam update) |
 | Avaliar viabilidade de dados do Capítulo 99 na API USITC HTS (Ideia D1) | Conferir estrutura atual de tarifas adicionais 2026 para eventual Projeto #3 | ✅ Implementado como Projeto #3 / Actor #4 (`usitc-hts-tariff-mcp`) |
 | Estudo de viabilidade comercial de ML/DL para portfólio solo (Ideias F e G) | Mapear nichos pagantes sem cold-start, custo GPU zero e distribuição embutida | ✅ Concluído em 04/12/2026 (prioridade #1: FMCSA ML; #2: Shopify ML) |
 | Fase 0 de Ciência de Dados do Projeto ML #1 (FMCSA Fraud & Chameleon Scorer) | Mapear datasets Socrata completos, definir target `y` sem leakage, EDA e PoC LightGBM + Grafo | ✅ Concluído em 08/12/2026 (No-Go p/ ML puro; arquivado em `ferrazmichel/fmcsa-fraud-ml-poc`) |
-| Fase 0 de Ciência de Dados do Projeto ML #2 (Shopify Churn, Next-Order & Return-Risk) | Validar BG/NBD + LightGBM + SHAP em OOT sobre histórico transacional (Zero-PII) | 🔄 Em andamento (`shopify-retention-ml-poc`) |
+| Shortlist de ideias com distribuição embutida (16/12) | Mapear marketplaces com busca interna e ranquear 10 candidatos | ✅ Concluído em [`docs/ideias-distribuicao-embutida.md`](ideias-distribuicao-embutida.md) (Shortlist #1 lançada como Actor Shopify em 23/12) |
+| Limpeza formal do Radar (descartes e fila viva pós-23/12) | Arquivar ideias de baixa probabilidade e concentrar o radar no backlog vivo | ✅ Concluído em 23/12/2026 |
+| Validar demanda real na Etsy dos candidatos perenes (Cleaning / HVAC Job Costing) | Pesquisar buscas, volume de avaliações e preços reais na Etsy antes de construir pós-06/02 | ⬜ Pendente (pesquisa zero-código opcional) |
+| Validar keywords/concorrência na Shopify App Store (Ideia G vs. Tracking Audit) | Confirmar brecha real de busca e disposição a pagar antes de qualquer OAuth/código | ⬜ Pendente (pós-06/02 ou pesquisa zero-código opcional) |
+| Avaliar repacotamento de HTS/USAspending/SEC no MCPize/RapidAPI | Testar canal pago alternativo com código já pronto (~4–8h) | ⬜ Pendente (pós-06/02) |
