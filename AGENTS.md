@@ -39,8 +39,8 @@
 
 | Repositório | Papel | Status | Mercado / Moeda |
 | :--- | :--- | :--- | :--- |
-| [`portfolio-renda-usd`](../portfolio-renda-usd) | HQ central, estratégia, produtos Etsy (A e B + testes), plano e monitoramento | Ativo (**P1: Etsy** + Docs) | Global / EUA (US\$) |
-| [`us-public-data-actors`](../us-public-data-actors) | **Projeto #1:** 8 Actors MCP (congelados em Web IDE) + **P2:** Actor Shopify Tech Stack Audit | 8 públicos (`$5/1k`) + Shopify privado (`0.0.3`, sem monetização) | B2B Global + Agentes IA (US\$) |
+| [`portfolio-renda-usd`](../portfolio-renda-usd) | HQ central, estratégia, produtos Etsy (**TaxSheetStudioCo** A e B no ar + 95 testes), plano e monitoramento | Ativo (**P1: Etsy publicada ✅** + Docs) | Global / EUA (US\$) |
+| [`us-public-data-actors`](../us-public-data-actors) | **Projeto #1:** 8 Actors MCP (congelados em Web IDE) + **P2:** Actor Shopify Tech Stack Audit | **9 públicos** (8 gov `$5/1k` + Shopify `$4/1k` ✅) | B2B Global + Agentes IA (US\$) |
 | [`us-gov-mcp-suite`](../us-gov-mcp-suite) | Vitrine pública no GitHub da suíte MCP (8 Actors) para diretórios (`Glama`, `mcpservers.org`, `awesome-remote-mcp-servers`) | **Público** (Glama aprovado ✅) | B2B Global / MCP |
 | [`us-home-energy-calcs`](../us-home-energy-calcs) | **Projeto #2:** Hub de calculadoras de energia residencial dos EUA (SEO programático + AdSense/Journey) | **Online** (`homeenergycalcs.com`, 161 URLs; manutenção mínima) | EUA Residencial (US\$) |
 | [`shopify-pixel-catalog-inspector`](../shopify-pixel-catalog-inspector) | **Projeto #4 (`ShopPulse`):** Extensão Chrome/Firefox MV3 inspetora de lojas Shopify + Dodo Payments (`$15/mês`, `$120/ano`) | **Publicada** (`v1.0.1` CWS + Firefox AMO; Edge/Opera submetidos; `tryshoppulse.com`) | Lojistas DTC / Agências EUA (US\$) |

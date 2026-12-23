@@ -36,6 +36,7 @@ Priorizamos **constância/recorrência e probabilidade de evolução**, e não v
 | [`docs/REPRIORIZACAO_2026-12-22.md`](docs/REPRIORIZACAO_2026-12-22.md) | **Prioridades vigentes:** Etsy (planilhas fiscais EUA), Actor Shopify Tech Stack, ajustes e cortes |
 | [`products/etsy-1099-contractor-tracker/`](products/etsy-1099-contractor-tracker/) | Produto A da Etsy: script de geração/atualização da planilha (Apps Script) e textos do anúncio |
 | [`products/etsy-quarterly-tax-estimator/`](products/etsy-quarterly-tax-estimator/) | Produto B da Etsy: estimador de imposto trimestral + Schedule C (Apps Script) e textos do anúncio |
+| [`products/etsy-bundle-ab/`](products/etsy-bundle-ab/LISTING.md) | Pacote A+B da Etsy (US\$ 19,99): anúncio combinado, PDF 2-em-1 e capa `v2-final/Bundle-AB/` |
 | [`products/tests/`](products/tests/README.md) | Suíte automatizada (95 testes zero-dependências) das fórmulas e casos de borda dos Produtos A e B |
 | [`docs/STATUS_2026-12-23.md`](docs/STATUS_2026-12-23.md) | Status atual enxuto e tabela de atividades do lançamento Etsy (P1) |
 | [`docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md`](docs/PLANO_TRACAO_E_PENDENCIAS_NOV_2026.md) | Plano anterior (nov/2026 — substituído por [`REPRIORIZACAO_2026-12-22.md`](docs/REPRIORIZACAO_2026-12-22.md)) |
