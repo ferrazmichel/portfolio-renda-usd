@@ -240,7 +240,7 @@ function buildPayments_(sh, con) {
   listValidation_(sh.getRange(2, 4, n, 1), METHODS);
   listValidation_(sh.getRange(2, 5, n, 1), PAY_TYPES);
 
-  [120, 200, 110, 230, 310, 240, 230, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  [120, 200, 110, 230, 310, 290, 230, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   protectCalc_(sh, sh.getRange(2, 7, n, 2));
 }
 

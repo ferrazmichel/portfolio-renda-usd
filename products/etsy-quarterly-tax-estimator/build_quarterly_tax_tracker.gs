@@ -299,7 +299,7 @@ function buildQuarterly_(ss, sh) {
   sh.getRange('A2').setValue('Federal estimates use IRS Form 1040-ES logic: pay at least 90% of this year\'s ' +
     'tax or 100% of last year\'s (110% if last year\'s AGI was over $150,000) to help avoid an underpayment penalty.')
     .setFontColor('#555555').setWrap(true);
-  sh.setRowHeight(2, 36);
+  sh.setRowHeight(2, 46);
 
   const inputs = [
     ['Filing status', 'Single', '', 'FILING_STATUS'],
@@ -399,7 +399,7 @@ function buildQuarterly_(ss, sh) {
     '(choose "1040-ES Estimated Tax"). Check your state revenue department for state due dates.')
     .setFontColor('#555555');
 
-  [380, 150, 120, 140, 130, 120, 120, 150].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  [420, 150, 120, 140, 130, 120, 120, 150].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   sh.getRange('C5:C12').setFontColor('#555555').setWrapStrategy(SpreadsheetApp.WrapStrategy.OVERFLOW);
   protectCalc_(sh.getRange(calcStart, 2, calcs.length, 1));
   return { first: first, last: first + 3 };
