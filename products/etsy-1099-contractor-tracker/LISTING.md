@@ -28,8 +28,10 @@ Como o script é *standalone*, a planilha entregue não carrega código — o co
 
 **Preço de lançamento:** US\$ 12,99 (mediana do top 10 do Muse ≈ US\$ 8–9; sem avaliações não dá para cobrar US\$ 19). Subir para US\$ 14,99–16,99 após 5 avaliações. Pacote com o produto B: US\$ 19,99.
 
-**Título (≤ 140):**
-`1099 Contractor Spreadsheet 2026, Google Sheets 1099-NEC Tracker, W-9 Tracker, Contractor Payment Log, Small Business Tax Template`
+**Status:** 🟢 **Publicado em 23/12/2026** na loja `TaxSheetStudioCo` — https://www.etsy.com/listing/4647045589/1099-contractor-spreadsheet-2026-google
+
+**Título publicado (14 palavras, 0 repetições):**
+`1099 Contractor Spreadsheet 2026, Google Sheets 1099-NEC W-9 Payment Tracker, Small Business Tax Template`
 
 **13 tags (≤ 20 caracteres):**
 `1099 contractor`, `1099 nec template`, `contractor tracker`, `w9 tracker`, `1099 spreadsheet`, `contractor payments`, `freelancer payments`, `small business tax`, `google sheets`, `bookkeeping template`, `tax spreadsheet`, `tax season 2026`, `business expense log`

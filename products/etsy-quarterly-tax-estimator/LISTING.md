@@ -30,8 +30,10 @@ Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.m
 
 **Preço de lançamento:** US\$ 12,99. Pacote com o produto A: US\$ 19,99.
 
-**Título (≤ 140):**
-`Quarterly Tax Estimator 2027 Google Sheets, Self Employed Tax Tracker, Schedule C Spreadsheet, 1099 Income Expense Tracker`
+**Status:** 🟢 **Publicado em 23/12/2026** na loja `TaxSheetStudioCo` — https://www.etsy.com/listing/4647039170/quarterly-tax-estimator-2027-google
+
+**Título publicado (14 palavras, 0 repetições):**
+`Quarterly Tax Estimator 2027 Google Sheets, Self Employed Schedule C Spreadsheet, 1099 Bookkeeping Tracker`
 
 **13 tags (≤ 20 caracteres):**
 `quarterly tax`, `tax estimator`, `estimated taxes`, `self employed tax`, `schedule c`, `1099 income tracker`, `income expense`, `freelancer taxes`, `mileage tracker`, `bookkeeping sheet`, `small business tax`, `google sheets`, `tax spreadsheet`
