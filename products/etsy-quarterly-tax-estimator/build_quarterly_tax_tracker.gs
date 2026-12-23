@@ -1,8 +1,10 @@
-// Builds the "2027 Quarterly Tax Estimator & Self-Employed Tax Tracker" Google Sheet.
+// Builds or updates the "2027 Quarterly Tax Estimator & Self-Employed Tax Tracker" Google Sheet.
 // Run buildTracker() from a STANDALONE project at script.google.com so the delivered sheet has no bound script.
+// Run updateExistingSheet() to apply script updates to the already-shared sheet without changing its /copy link.
 
 const CFG = {
   title: '2027 Quarterly Tax Estimator & Self-Employed Tax Tracker',
+  existingSheetId: '13Q0qfiYwz6dsnCTMEwY1NwCTatIAilQNMij43eITZU4',
   taxYear: 2027,
   ssWageBase: 192300, // SSA contribution and benefit base for 2027
   mileageRate: 0.76, // latest IRS rate (Jul–Dec 2026); 2027 rate not published yet
@@ -62,19 +64,29 @@ const FILING_STATUSES = ['Single', 'Married filing jointly', 'Married filing sep
 
 function buildTracker() {
   const ss = SpreadsheetApp.create(CFG.title);
+  populateWorkbook_(ss, false);
+  Logger.log('Done: ' + ss.getUrl());
+}
+
+// Rebuilds every tab in the already-shared master sheet so the /copy link in the delivery PDF stays the same.
+function updateExistingSheet() {
+  const ss = SpreadsheetApp.openById(CFG.existingSheetId);
+  ss.rename(CFG.title);
+  populateWorkbook_(ss, true);
+  Logger.log('Updated: ' + ss.getUrl());
+}
+
+function populateWorkbook_(ss, resetExisting) {
   // Copies inherit the file locale; a Brazilian account would otherwise ship pt_BR dates and decimals.
   ss.setSpreadsheetLocale('en_US');
   ss.setSpreadsheetTimeZone('America/New_York');
   // Comma-delimited formulas fail to parse unless the en_US locale is committed first.
   SpreadsheetApp.flush();
-  const start = ss.getSheets()[0].setName('START HERE');
-  const dash = ss.insertSheet('Dashboard');
-  const inc = ss.insertSheet('Income');
-  const exp = ss.insertSheet('Expenses');
-  const mil = ss.insertSheet('Mileage');
-  const sch = ss.insertSheet('Schedule C Summary');
-  const qt = ss.insertSheet('Quarterly Taxes');
-  const set = ss.insertSheet('Settings');
+
+  const names = ['START HERE', 'Dashboard', 'Income', 'Expenses', 'Mileage', 'Schedule C Summary',
+    'Quarterly Taxes', 'Settings'];
+  const tabs = resetExisting ? resetSheets_(ss, names) : createSheets_(ss, names);
+  const [start, dash, inc, exp, mil, sch, qt, set] = tabs;
 
   // Named ranges must exist before formulas that use them.
   buildSettings_(ss, set);
@@ -90,7 +102,37 @@ function buildTracker() {
   buildDashboard_(dash, q);
 
   ss.setActiveSheet(start);
-  Logger.log('Done: ' + ss.getUrl());
+}
+
+function createSheets_(ss, names) {
+  const out = [ss.getSheets()[0].setName(names[0])];
+  for (let i = 1; i < names.length; i++) out.push(ss.insertSheet(names[i]));
+  return out;
+}
+
+function resetSheets_(ss, names) {
+  ss.getNamedRanges().forEach((nr) => nr.remove());
+  const out = names.map((name) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    sh.getCharts().forEach((c) => sh.removeChart(c));
+    sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach((p) => p.remove());
+    sh.clear();
+    sh.clearNotes();
+    sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).clearDataValidations();
+    sh.setFrozenRows(0);
+    sh.setHiddenGridlines(false);
+    return sh;
+  });
+  ss.getSheets().forEach((sh) => {
+    if (!names.includes(sh.getName())) ss.deleteSheet(sh);
+  });
+  out.forEach((sh, i) => {
+    ss.setActiveSheet(sh);
+    ss.moveActiveSheet(i + 1);
+  });
+  SpreadsheetApp.flush();
+  return out;
 }
 
 function buildSettings_(ss, sh) {
@@ -104,7 +146,8 @@ function buildSettings_(ss, sh) {
     ['Standard mileage rate — Jul to Dec', CFG.mileageRate, 'Same as above unless the IRS changes it mid-year.',
       'MILEAGE_H2'],
     ['Social Security wage base', CFG.ssWageBase,
-      '2027: $192,300 (SSA). Self-employment Social Security tax (12.4%) stops above this amount.', 'SS_BASE'],
+      '2027: $192,300 (SSA). For tax year 2026, enter $184,500. Self-employment Social Security tax (12.4%) ' +
+      'stops above this amount.', 'SS_BASE'],
     ['Home office square feet (simplified method)', 0,
       '$5 per sq ft, up to 300 sq ft. Leave 0 if you do not use part of your home regularly and exclusively ' +
       'for business.', 'HOME_SQFT'],
@@ -237,7 +280,8 @@ function buildScheduleC_(ss, sh) {
   add('30', 'Business use of home — simplified method', `=MAX(0,MIN(MIN(HOME_SQFT,300)*5,C${at['29']}))`);
   add('31', 'Net profit (loss)', `=C${at['29']}-C${at['30']}`, 'total');
   add('', '', null);
-  add('', 'Not deductible / personal (for reference only)', '=' + exp(NOT_DEDUCTIBLE));
+  add('', 'Not deductible / personal (for reference only)',
+    `=SUMIFS(Expenses!$D:$D,Expenses!$E:$E,"${NOT_DEDUCTIBLE}",${yr('Expenses')})`);
 
   sh.getRange(4, 3, r - 4, 1).setNumberFormat('$#,##0.00;($#,##0.00)');
   sh.getRange(4, 1, r - 4, 1).setHorizontalAlignment('center');
@@ -253,7 +297,7 @@ function buildScheduleC_(ss, sh) {
 function buildQuarterly_(ss, sh) {
   title_(sh, 'Quarterly Estimated Taxes', 16);
   sh.getRange('A2').setValue('Federal estimates use IRS Form 1040-ES logic: pay at least 90% of this year\'s ' +
-    'tax or 100% of last year\'s (110% if last year\'s AGI was over $150,000) to avoid an underpayment penalty.')
+    'tax or 100% of last year\'s (110% if last year\'s AGI was over $150,000) to help avoid an underpayment penalty.')
     .setFontColor('#555555').setWrap(true);
   sh.setRowHeight(2, 36);
 
@@ -265,7 +309,11 @@ function buildQuarterly_(ss, sh) {
     ['Estimated federal income tax rate on business profit', 0.12,
       'Your expected marginal or effective rate after deductions (many sole proprietors: 10–22%).', 'FED_RATE'],
     ['State income tax rate (optional)', 0, 'Leave 0 if your state has no income tax.', 'STATE_RATE'],
-    ['Expected W-2 / other federal withholding this year', 0, 'From a job or spouse\'s paycheck, if any.',
+    ['Estimated federal tax on other income (W-2, spouse — optional)', 0,
+      'Leave 0 if this business is your only income. If you enter W-2 withholding below, include the federal tax ' +
+      'owed on that other income here so business payments are not understated.', 'OTHER_FED_TAX'],
+    ['Expected W-2 / other federal withholding this year', 0,
+      'Total federal tax withheld from a job or spouse\'s paycheck (pair with the tax on other income above).',
       'WITHHOLDING'],
     ['Last year\'s total federal tax (Form 1040 "total tax")', '',
       'Leave blank if you did not file last year.', 'PRIOR_TAX'],
@@ -281,7 +329,7 @@ function buildQuarterly_(ss, sh) {
   listValidation_(sh.getRange('B5'), FILING_STATUSES);
   sh.getRange('B6').setNumberFormat('$#,##0');
   sh.getRange('B7:B8').setNumberFormat('0.0%');
-  sh.getRange('B9:B11').setNumberFormat('$#,##0');
+  sh.getRange('B9:B12').setNumberFormat('$#,##0');
 
   const calcs = [
     ['Net profit recorded so far (Schedule C line 31)', '=NET_PROFIT', '$#,##0', ''],
@@ -290,32 +338,36 @@ function buildQuarterly_(ss, sh) {
       '=IF(MAX(0,PROJ_PROFIT)*0.9235<400,0,MIN(MAX(0,PROJ_PROFIT)*0.9235,SS_BASE)*0.124+' +
       'MAX(0,PROJ_PROFIT)*0.9235*0.029)', '$#,##0', 'SE_TAX'],
     ['Federal income tax on business profit', '=MAX(0,PROJ_PROFIT-SE_TAX/2)*FED_RATE', '$#,##0', 'INCOME_TAX'],
-    ['Total estimated federal tax', '=SE_TAX+INCOME_TAX', '$#,##0', 'TOTAL_FED'],
+    ['Total estimated federal tax (business + other income)', '=SE_TAX+INCOME_TAX+N(OTHER_FED_TAX)', '$#,##0', 'TOTAL_FED'],
     ['Prior-year safe harbor (100% / 110%)',
       '=IF(PRIOR_TAX="","—",PRIOR_TAX*IF(N(PRIOR_AGI)>IF(FILING_STATUS="Married filing separately",75000,150000),' +
       '1.1,1))', '$#,##0', 'SAFE_HARBOR'],
-    ['Required annual payments to avoid a penalty',
-      '=IF(PRIOR_TAX="",0.9*TOTAL_FED,MIN(0.9*TOTAL_FED,SAFE_HARBOR))', '$#,##0', 'REQUIRED_ANNUAL'],
-    ['Still to pay through estimated payments', '=MAX(0,REQUIRED_ANNUAL-WITHHOLDING)', '$#,##0', 'REMAINING'],
+    ['Required annual payments (safe-harbor estimate)',
+      '=IF(TOTAL_FED-N(WITHHOLDING)<1000,0,IF(PRIOR_TAX="",0.9*TOTAL_FED,MIN(0.9*TOTAL_FED,SAFE_HARBOR)))',
+      '$#,##0', 'REQUIRED_ANNUAL'],
+    ['Still to pay through estimated payments', '=MAX(0,REQUIRED_ANNUAL-N(WITHHOLDING))', '$#,##0', 'REMAINING'],
     ['Federal payment per quarter', '=REMAINING/4', '$#,##0', 'FED_Q'],
     ['Estimated state income tax (annual)', '=MAX(0,PROJ_PROFIT)*STATE_RATE', '$#,##0', 'STATE_TAX'],
-    ['Set aside from every payment you receive',
-      '=IF(PROJ_PROFIT<=0,0,(TOTAL_FED+STATE_TAX)/PROJ_PROFIT)', '0%', 'SET_ASIDE'],
+    ['Set aside from every business payment you receive',
+      '=IF(PROJ_PROFIT<=0,0,(SE_TAX+INCOME_TAX+STATE_TAX)/PROJ_PROFIT)', '0%', 'SET_ASIDE'],
     ['Do you need estimated payments?',
-      '=IF(TOTAL_FED-WITHHOLDING<1000,"Probably not — expected balance under $1,000","Yes — pay each quarter")',
+      '=IF(TOTAL_FED-N(WITHHOLDING)<1000,"Probably not — expected federal balance under $1,000",' +
+      'IF(REMAINING=0,"Probably not — covered by safe harbor or withholding","Yes — pay each quarter"))',
       '', ''],
   ];
-  sh.getRange('A13').setValue('ESTIMATES').setFontWeight('bold').setFontColor(COLORS.title);
+  const calcHeader = 5 + inputs.length + 1; // row 14
+  sh.getRange(calcHeader, 1).setValue('ESTIMATES').setFontWeight('bold').setFontColor(COLORS.title);
+  const calcStart = calcHeader + 1; // row 15
   calcs.forEach((row, i) => {
-    const r = 14 + i;
+    const r = calcStart + i;
     sh.getRange(r, 1).setValue(row[0]);
     const cell = sh.getRange(r, 2).setFormula(row[1]).setBackground(COLORS.calc);
     if (row[2]) cell.setNumberFormat(row[2]);
     if (row[3]) ss.setNamedRange(row[3], sh.getRange(r, 2));
   });
-  sh.getRange(14 + calcs.length - 2, 1, 2, 2).setFontWeight('bold');
+  sh.getRange(calcStart + calcs.length - 2, 1, 2, 2).setFontWeight('bold');
 
-  const hdr = 14 + calcs.length + 1;
+  const hdr = calcStart + calcs.length + 1;
   const headers = ['Payment', 'Income period', 'Due date', 'Suggested federal', 'Suggested state',
     'Federal paid', 'Date paid', 'Status'];
   sh.getRange(hdr, 1, 1, headers.length).setValues([headers]);
@@ -329,8 +381,12 @@ function buildQuarterly_(ss, sh) {
     sh.getRange(r, 4).setFormula('=FED_Q');
     sh.getRange(r, 5).setFormula('=STATE_TAX/4');
     sh.getRange(r, 8).setFormula(
-      `=IF(AND(D${r}=0,E${r}=0),"Not needed",IF(N(F${r})>0,IF(F${r}>=D${r},"Paid","Partially paid"),` +
-      `IF(TODAY()>C${r},"Overdue",IF(C${r}-TODAY()<=30,"Due in "&(C${r}-TODAY())&" days","Upcoming"))))`);
+      `=IF(AND(D${r}=0,E${r}=0),"Not needed",` +
+      `IF(AND(D${r}>0,N(F${r})>=D${r}),"Paid",` +
+      `IF(N(F${r})>0,"Partially paid",` +
+      `IF(TODAY()>C${r},"Overdue",` +
+      `IF(TODAY()=C${r},"Due today",` +
+      `IF(C${r}-TODAY()<=30,"Due in "&(C${r}-TODAY())&" days","Upcoming"))))))`);
   });
   sh.getRange(first, 1, 4, 5).setBackground(COLORS.calc);
   sh.getRange(first, 6, 4, 2).setBackground(COLORS.input);
@@ -343,9 +399,9 @@ function buildQuarterly_(ss, sh) {
     '(choose "1040-ES Estimated Tax"). Check your state revenue department for state due dates.')
     .setFontColor('#555555');
 
-  [360, 150, 120, 140, 130, 120, 120, 150].forEach((w, i) => sh.setColumnWidth(i + 1, w));
-  sh.getRange('C5:C11').setFontColor('#555555').setWrapStrategy(SpreadsheetApp.WrapStrategy.OVERFLOW);
-  protectCalc_(sh.getRange(14, 2, calcs.length, 1));
+  [380, 150, 120, 140, 130, 120, 120, 150].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  sh.getRange('C5:C12').setFontColor('#555555').setWrapStrategy(SpreadsheetApp.WrapStrategy.OVERFLOW);
+  protectCalc_(sh.getRange(calcStart, 2, calcs.length, 1));
   return { first: first, last: first + 3 };
 }
 
@@ -355,8 +411,8 @@ function buildDashboard_(sh, q) {
     .setFontColor('#555555');
 
   const qs = (col) => `'Quarterly Taxes'!${col}${q.first}:${col}${q.last}`;
-  const nextDue = `IF(COUNTIFS(${qs('C')},">="&TODAY(),${qs('F')},"")=0,"—",` +
-    `MINIFS(${qs('C')},${qs('C')},">="&TODAY(),${qs('F')},""))`;
+  const openCrit = `${qs('H')},"<>Paid",${qs('H')},"<>Not needed"`;
+  const nextDue = `IF(COUNTIFS(${openCrit})=0,"—",MINIFS(${qs('C')},${openCrit}))`;
   const kpis = [
     ['Gross income (Schedule C line 7)', '=GROSS_INCOME', '$#,##0'],
     ['Deductible expenses (line 28)', '=TOTAL_EXPENSES', '$#,##0'],
@@ -366,7 +422,8 @@ function buildDashboard_(sh, q) {
     ['Set aside from every payment you receive', '=SET_ASIDE', '0%'],
     ['Next estimated payment due', '=' + nextDue, 'mmm d, yyyy'],
     ['Next payment amount (federal + state)',
-      `=IF(B10="—","",INDEX(${qs('D')},MATCH(B10,${qs('C')},0))+INDEX(${qs('E')},MATCH(B10,${qs('C')},0)))`,
+      `=IF(B10="—","",MAX(0,INDEX(${qs('D')},MATCH(B10,${qs('C')},0))-N(INDEX(${qs('F')},MATCH(B10,${qs('C')},0))))` +
+      `+INDEX(${qs('E')},MATCH(B10,${qs('C')},0)))`,
       '$#,##0'],
     ['Days until next payment', '=IF(ISNUMBER(B10),B10-TODAY(),"")', '0'],
   ];
@@ -427,14 +484,15 @@ function buildStart_(sh) {
     ['3. Income, Expenses and Mileage: log entries in the yellow columns. Gray columns calculate automatically.', ''],
     ['4. Check the Dashboard for your set-aside percentage and next payment.', ''],
     ['5. Remove the sample data: select Income A2:F12, Expenses A2:F17 and Mileage A2:D6 and press Delete. ' +
-      'On Quarterly Taxes, replace the sample inputs (B6, B8, B10, B11) with yours. Do not delete gray columns.', ''],
+      'On Quarterly Taxes, replace the sample inputs (B6, B8, B11, B12) with yours. Do not delete gray columns.', ''],
     ['', ''],
     ['HOW THE ESTIMATES WORK', 'h'],
     ['• Self-employment tax: 15.3% on 92.35% of net profit (Social Security part capped at the wage base in ' +
       'Settings). Not owed if net earnings are under $400.', ''],
     ['• Income tax: (net profit − half of self-employment tax) × your estimated federal rate.', ''],
-    ['• Penalty-safe payments: the smaller of 90% of this year\'s estimate or 100% of last year\'s tax ' +
-      '(110% if last year\'s AGI was over $150,000; $75,000 if married filing separately).', ''],
+    ['• Safe-harbor estimate: the smaller of 90% of this year\'s estimate or 100% of last year\'s tax ' +
+      '(110% if last year\'s AGI was over $150,000; $75,000 if married filing separately). Estimated payments are ' +
+      'generally not required if your expected federal balance after withholding is under $1,000.', ''],
     ['• Business meals are counted at 50%. Mileage uses the IRS standard rate in Settings. Use either the ' +
       'mileage log or actual car expenses for a vehicle — not both.', ''],
     ['• Home office uses the simplified method: $5 per sq ft, up to 300 sq ft, limited to your profit.', ''],
@@ -443,12 +501,14 @@ function buildStart_(sh) {
     ['• Jan 15, 2027 — Q4 2026 estimated payment.', ''],
     ['• Apr 15, 2027 — 2026 tax return due and Q1 2027 estimated payment.', ''],
     ['• Jun 15, 2027 — Q2. Sep 15, 2027 — Q3. Jan 18, 2028 — Q4 (Jan 15 is a Saturday, Jan 17 is MLK Day).', ''],
-    ['• Tracking 2026 instead? Change the tax year and due dates in Settings (instructions are there).', ''],
+    ['• Tracking 2026 instead? Update the tax year, due dates, mileage rate and Social Security wage base ' +
+      '($184,500) in Settings.', ''],
     ['', ''],
     ['IMPORTANT', 'h'],
     ['This spreadsheet is a planning and record-keeping tool, not tax or legal advice. It does not calculate ' +
-      'every credit, deduction or special situation (e.g., the qualified business income deduction, other ' +
-      'income, credits). Confirm with IRS Form 1040-ES instructions or a tax professional.', ''],
+      'every credit, deduction or special situation (e.g., the qualified business income deduction, the 0.9% ' +
+      'Additional Medicare Tax above $200k/$250k/$125k, W-2 Social Security wage-base coordination, or tax credits). ' +
+      'Confirm with IRS Form 1040-ES instructions or a tax professional.', ''],
     ['Questions? Send us a message on Etsy.', ''],
   ];
   sh.getRange(1, 1, lines.length, 1).setValues(lines.map((l) => [l[0]])).setWrap(true)
@@ -510,8 +570,8 @@ function loadSampleData_(inc, exp, mil, qt) {
 
   qt.getRange('B6').setValue(52000);
   qt.getRange('B8').setValue(0.04);
-  qt.getRange('B10').setValue(6200);
-  qt.getRange('B11').setValue(58000);
+  qt.getRange('B11').setValue(6200);
+  qt.getRange('B12').setValue(58000);
 }
 
 function title_(sh, text, size) {

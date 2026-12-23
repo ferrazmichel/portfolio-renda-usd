@@ -13,6 +13,11 @@
       "registrado_em": "2026-11-20",
       "meta_dias_mediavine": 120,
       "custo_anual_usd": 10.44
+    },
+    {
+      "nome": "tryshoppulse.com",
+      "registrado_em": "2026-12-17",
+      "custo_anual_usd": 11.17
     }
   ],
   "apify_username": "ferraz_michel",
@@ -37,6 +42,17 @@
       "custos_infra_usd": 15.44,
       "resgate_wise_brl": 0.0,
       "observacao": "Lancamento - dominio homeenergycalcs.com ($10.44) + taxa unica Chrome Web Store ShopPulse ($5.00, ID nbmgmembajfhfnebbedfddjdoeimknad)"
+    },
+    {
+      "mes": "2026-12",
+      "apify_bruto_usd": 0.0,
+      "apify_liquido_usd": 0.0,
+      "ads_web_usd": 0.0,
+      "shoppulse_usd": 0.0,
+      "afiliados_usd": 0.0,
+      "custos_infra_usd": 11.17,
+      "resgate_wise_brl": 0.0,
+      "observacao": "Dominio tryshoppulse.com ($11.17 Cloudflare). Receita ainda $0; frente Etsy P1 em preparacao (teto abertura R$107 autorizado em 23/12)."
     }
   ]
 }

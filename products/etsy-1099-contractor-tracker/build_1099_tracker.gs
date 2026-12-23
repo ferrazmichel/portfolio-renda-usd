@@ -1,8 +1,10 @@
-// Builds the "2026 1099-NEC Contractor Tracker & W-9 Kit" Google Sheet.
+// Builds or updates the "2026 1099-NEC Contractor Tracker & W-9 Kit" Google Sheet.
 // Run buildTracker() from a STANDALONE project at script.google.com so the delivered sheet has no bound script.
+// Run updateExistingSheet() to apply script updates to the already-shared sheet without changing its /copy link.
 
 const CFG = {
   title: '2026 1099-NEC Contractor Tracker & W-9 Kit',
+  existingSheetId: '1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU',
   taxYear: 2026,
   fedThreshold: 2000,
   backupRate: 0.24,
@@ -40,11 +42,11 @@ const METHODS = [
   'PayPal / Venmo / Stripe (business)',
 ];
 const PAY_TYPES = [
-  'Services (labor)',
+  'Services (labor & incidental materials)',
   'Attorney – legal services',
-  'Materials / parts (separately invoiced)',
+  'Merchandise / goods (not incidental to a service)',
   'Rent (1099-MISC, not NEC)',
-  'Reimbursement / other',
+  'Reimbursement (adequately accounted for)',
 ];
 const STATES = [
   'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS',
@@ -55,18 +57,28 @@ const STATES = [
 
 function buildTracker() {
   const ss = SpreadsheetApp.create(CFG.title);
+  populateWorkbook_(ss, false);
+  Logger.log('Done: ' + ss.getUrl());
+}
+
+// Rebuilds every tab in the already-shared master sheet so the /copy link in the delivery PDF stays the same.
+function updateExistingSheet() {
+  const ss = SpreadsheetApp.openById(CFG.existingSheetId);
+  ss.rename(CFG.title);
+  populateWorkbook_(ss, true);
+  Logger.log('Updated: ' + ss.getUrl());
+}
+
+function populateWorkbook_(ss, resetExisting) {
   // Copies inherit the file locale; a Brazilian account would otherwise ship pt_BR dates and decimals.
   ss.setSpreadsheetLocale('en_US');
   ss.setSpreadsheetTimeZone('America/New_York');
   // Comma-delimited formulas fail to parse unless the en_US locale is committed first.
   SpreadsheetApp.flush();
-  const start = ss.getSheets()[0].setName('START HERE');
-  const dash = ss.insertSheet('Dashboard');
-  const con = ss.insertSheet('Contractors');
-  const pay = ss.insertSheet('Payments');
-  const sum = ss.insertSheet('1099 Summary');
-  const w9 = ss.insertSheet('W-9 Request Email');
-  const set = ss.insertSheet('Settings');
+
+  const names = ['START HERE', 'Dashboard', 'Contractors', 'Payments', '1099 Summary', 'W-9 Request Email', 'Settings'];
+  const tabs = resetExisting ? resetSheets_(ss, names) : createSheets_(ss, names);
+  const [start, dash, con, pay, sum, w9, set] = tabs;
 
   // Named ranges must exist before formulas that use them.
   buildSettings_(ss, set);
@@ -81,7 +93,37 @@ function buildTracker() {
   buildDashboard_(dash, con);
 
   ss.setActiveSheet(start);
-  Logger.log('Done: ' + ss.getUrl());
+}
+
+function createSheets_(ss, names) {
+  const out = [ss.getSheets()[0].setName(names[0])];
+  for (let i = 1; i < names.length; i++) out.push(ss.insertSheet(names[i]));
+  return out;
+}
+
+function resetSheets_(ss, names) {
+  ss.getNamedRanges().forEach((nr) => nr.remove());
+  const out = names.map((name) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) sh = ss.insertSheet(name);
+    sh.getCharts().forEach((c) => sh.removeChart(c));
+    sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach((p) => p.remove());
+    sh.clear();
+    sh.clearNotes();
+    sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).clearDataValidations();
+    sh.setFrozenRows(0);
+    sh.setHiddenGridlines(false);
+    return sh;
+  });
+  ss.getSheets().forEach((sh) => {
+    if (!names.includes(sh.getName())) ss.deleteSheet(sh);
+  });
+  out.forEach((sh, i) => {
+    ss.setActiveSheet(sh);
+    ss.moveActiveSheet(i + 1);
+  });
+  SpreadsheetApp.flush();
+  return out;
 }
 
 function buildSettings_(ss, sh) {
@@ -139,18 +181,21 @@ function buildContractors_(sh, pay) {
   fillFormulas_(sh, 13, n, (r) =>
     `=IF(A${r}="","",SUMIFS(Payments!$H:$H,Payments!$B:$B,$A${r},Payments!$E:$E,"Attorney – legal services",${yearFilter}))`);
   fillFormulas_(sh, 14, n, (r) =>
-    `=IF(A${r}="","",IF(${corp(r)},IF(M${r}>=FED_THRESHOLD,"YES – attorney fees","Exempt – corporation"),` +
-    `IF(L${r}>=FED_THRESHOLD,"YES – file 1099-NEC","No – below threshold")))`);
+    `=IF(A${r}="","",IF(F${r}="Outside US","No – foreign (check W-8BEN)",` +
+    `IF(${corp(r)},IF(M${r}>=FED_THRESHOLD,"YES – attorney fees","Exempt – corporation"),` +
+    `IF(L${r}>=FED_THRESHOLD,"YES – file 1099-NEC","No – below threshold"))))`);
   fillFormulas_(sh, 15, n, (r) =>
     `=IF(LEFT(N${r},3)<>"YES","",IF(N${r}="YES – attorney fees",M${r},L${r}))`);
   fillFormulas_(sh, 16, n, (r) =>
-    `=IF(A${r}="","",IF(STATE_THRESHOLD="","—",IF(LEFT(N${r},6)="Exempt","No",` +
-    `IF(L${r}>=STATE_THRESHOLD,"Check state filing","No"))))`);
+    `=IF(A${r}="","",IF(OR(STATE_THRESHOLD="",STATE_THRESHOLD<=0),"—",IF(F${r}="Outside US","No",` +
+    `IF(${corp(r)},IF(M${r}>=STATE_THRESHOLD,"Check state filing","No"),` +
+    `IF(L${r}>=STATE_THRESHOLD,"Check state filing","No")))))`);
   fillFormulas_(sh, 17, n, (r) =>
     `=IF(A${r}="","",IF(AND(H${r}<>"Received",LEFT(N${r},3)="YES"),ROUND(O${r}*BW_RATE,2),0))`);
   fillFormulas_(sh, 18, n, (r) =>
-    `=IF(A${r}="","",IF(H${r}<>"Received","Request W-9 now",IF(LEFT(N${r},6)="Exempt","Keep W-9 on file",` +
-    `IF(LEFT(N${r},3)="YES","Issue 1099-NEC by "&TEXT(DEADLINE,"mmm d, yyyy"),"Keep records"))))`);
+    `=IF(A${r}="","",IF(F${r}="Outside US","Collect Form W-8BEN (non-US)",` +
+    `IF(H${r}<>"Received","Request W-9 now",IF(LEFT(N${r},6)="Exempt","Keep W-9 on file",` +
+    `IF(LEFT(N${r},3)="YES","Issue 1099-NEC by "&TEXT(DEADLINE,"mmm d, yyyy"),"Keep records")))))`);
 
   listValidation_(sh.getRange(2, 3, n, 1), ENTITY_TYPES);
   listValidation_(sh.getRange(2, 4, n, 1), TIN_TYPES);
@@ -162,7 +207,7 @@ function buildContractors_(sh, pay) {
   sh.getRange(2, 15, n, 1).setNumberFormat('$#,##0.00');
   sh.getRange(2, 17, n, 1).setNumberFormat('$#,##0.00');
 
-  const widths = [190, 170, 200, 80, 90, 80, 200, 120, 120, 120, 130, 140, 140, 170, 130, 140, 140, 210];
+  const widths = [190, 170, 200, 80, 90, 80, 200, 120, 120, 120, 130, 140, 140, 190, 130, 140, 140, 220];
   widths.forEach((w, i) => sh.setColumnWidth(i + 1, w));
   protectCalc_(sh, sh.getRange(2, 11, n, 8));
 }
@@ -178,9 +223,12 @@ function buildPayments_(sh, con) {
   sh.getRange(2, 7, n, 2).setBackground(COLORS.calc);
 
   fillFormulas_(sh, 7, n, (r) =>
-    `=IF(C${r}="","",IF(OR(D${r}="Credit / debit card",D${r}="PayPal / Venmo / Stripe (business)"),` +
-    `"No – processor reports (1099-K)",IF(OR(E${r}="Services (labor)",E${r}="Attorney – legal services"),` +
-    `"Yes","No – not nonemployee comp")))`);
+    `=IF(C${r}="","",IF(A${r}="","Enter date (not counted yet)",IF(YEAR(A${r})<>TAX_YEAR,"No – outside tax year",` +
+    `IF(E${r}="","Select payment type",` +
+    `IF(OR(D${r}="Credit / debit card",D${r}="PayPal / Venmo / Stripe (business)"),` +
+    `"No – excluded (1099-K rules)",` +
+    `IF(OR(E${r}="${PAY_TYPES[0]}",E${r}="Attorney – legal services"),` +
+    `"Yes","No – not nonemployee comp"))))))`);
   fillFormulas_(sh, 8, n, (r) => `=IF(C${r}="","",IF(G${r}="Yes",C${r},0))`);
 
   sh.getRange(2, 1, n, 1).setNumberFormat('mmm d, yyyy')
@@ -192,7 +240,7 @@ function buildPayments_(sh, con) {
   listValidation_(sh.getRange(2, 4, n, 1), METHODS);
   listValidation_(sh.getRange(2, 5, n, 1), PAY_TYPES);
 
-  [120, 200, 110, 230, 270, 220, 230, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  [120, 200, 110, 230, 310, 240, 230, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   protectCalc_(sh, sh.getRange(2, 7, n, 2));
 }
 
@@ -224,7 +272,7 @@ function buildDashboard_(sh, con) {
     ['Days until 1099-NEC deadline', '=MAX(0,DEADLINE-TODAY())', '0'],
     ['Contractors tracked', `=COUNTA(Contractors!A2:A${last})`, '0'],
     ['1099-NEC forms to file', `=COUNTIF(Contractors!N2:N${last},"YES*")`, '0'],
-    ['W-9s still missing', `=COUNTIFS(Contractors!A2:A${last},"<>",Contractors!H2:H${last},"<>Received")`, '0'],
+    ['W-9s still missing', `=COUNTIFS(Contractors!A2:A${last},"<>",Contractors!F2:F${last},"<>Outside US",Contractors!H2:H${last},"<>Received")`, '0'],
     ['Total 1099-NEC Box 1', `=SUM(Contractors!O2:O${last})`, '$#,##0.00'],
     ['Backup withholding exposure (no W-9)', `=SUM(Contractors!Q2:Q${last})`, '$#,##0.00'],
     ['Contractors to check for state filing', `=COUNTIF(Contractors!P2:P${last},"Check state filing")`, '0'],
@@ -263,13 +311,6 @@ function buildBox1Chart_(sh) {
     .setPosition(3, 4, 0, 0)
     .build();
   sh.insertChart(chart);
-}
-
-// One-off: refresh the dashboard of an already-shared sheet so its /copy link stays the same.
-function updateExistingDashboard() {
-  const sh = SpreadsheetApp.openById('1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU').getSheetByName('Dashboard');
-  sh.getCharts().forEach((c) => sh.removeChart(c));
-  buildBox1Chart_(sh);
 }
 
 function buildW9_(sh) {
@@ -328,24 +369,32 @@ function buildStart_(sh) {
       'to check.', ''],
     ['', ''],
     ['HOW THE TRACKER DECIDES', 'h'],
-    ['• Counts payments for services and attorney legal fees made by check, ACH, Zelle, cash or wire.', ''],
-    ['• Excludes payments by credit/debit card or PayPal, Venmo or Stripe business payments — the payment ' +
-      'processor reports those on Form 1099-K.', ''],
-    ['• Excludes separately invoiced materials, rent (reported on 1099-MISC) and reimbursements.', ''],
+    ['• Counts payments for services (including incidental parts or materials) and attorney legal fees made by ' +
+      'check, ACH, Zelle, cash or wire.', ''],
+    ['• Excludes payments by credit/debit card or PayPal, Venmo or Stripe business payments — those are excluded ' +
+      'from Form 1099-NEC under Form 1099-K (IRC §6050W) rules. Personal ("Friends & Family") transfers are not excluded.', ''],
+    ['• Excludes standalone merchandise/goods (not incidental to a service), rent (generally reported on Form ' +
+      '1099-MISC), and reimbursements that the contractor adequately accounted for with receipts.', ''],
     ['• Corporations (C corp, S corp, LLC taxed as a corporation) are generally exempt — except attorney ' +
       'legal fees.', ''],
+    ['• Foreign contractors ("Outside US"): services performed wholly outside the U.S. by a foreign person ' +
+      'generally require Form W-8BEN / W-8BEN-E instead of Form W-9 and 1099-NEC. Services performed inside the ' +
+      'U.S. follow separate rules (Form 1042-S) — confirm with a tax professional.', ''],
     ['• No W-9? You may have to withhold 24% (backup withholding). The tracker estimates that exposure. ' +
       'If you do withhold, you must file a 1099-NEC regardless of the amount.', ''],
     ['', ''],
-    ['KEY DATES', 'h'],
+    ['KEY DATES & E-FILING', 'h'],
     ['• Feb 1, 2027 — give Form 1099-NEC to contractors and file with the IRS for tax year 2026 ' +
-      '(Jan 31 falls on a Sunday). The IRS IRIS portal lets you e-file for free.', ''],
-    ['• Best practice: collect a W-9 before the first payment, not in January.', ''],
+      '(Jan 31 falls on a Sunday).', ''],
+    ['• E-filing: if you file 10 or more information returns in total (W-2s + 1099s), the IRS requires electronic ' +
+      'filing. The free IRS IRIS portal requires an IRIS Transmitter Control Code (TCC), which the IRS says can ' +
+      'take up to 45 days to process — apply early or use an IRS-authorized e-file service.', ''],
+    ['• Best practice: collect a W-9 (or W-8BEN for foreign contractors) before the first payment, not in January.', ''],
     ['', ''],
     ['IMPORTANT', 'h'],
     ['This spreadsheet is an organizational tool, not tax or legal advice. The rules have exceptions ' +
-      '(e.g., medical and health care payments, gross proceeds paid to attorneys). Confirm with the current ' +
-      'IRS Instructions for Forms 1099-MISC and 1099-NEC or a tax professional.', ''],
+      '(e.g., medical and health care payments, gross proceeds paid to attorneys, unsubstantiated reimbursements). ' +
+      'Confirm with the current IRS Instructions for Forms 1099-MISC and 1099-NEC or a tax professional.', ''],
     ['Questions? Send us a message on Etsy.', ''],
   ];
   sh.getRange(1, 1, lines.length, 1).setValues(lines.map((l) => [l[0]])).setWrap(true)
@@ -376,17 +425,17 @@ function loadSampleData_(con, pay) {
   con.getRange(2, 1, contractors.length, 10).setValues(contractors);
 
   const payments = [
-    [d(3, 14), 'Jordan Rivera', 1500, 'ACH / Bank transfer', 'Services (labor)', 'Logo + brand kit'],
-    [d(3, 14), 'Jordan Rivera', 300, 'ACH / Bank transfer', 'Materials / parts (separately invoiced)', 'Print proofs'],
-    [d(7, 2), 'Jordan Rivera', 1200, 'Check', 'Services (labor)', 'Website refresh'],
-    [d(10, 18), 'Jordan Rivera', 900, 'Zelle', 'Services (labor)', 'Holiday campaign'],
-    [d(4, 9), 'Casey Morgan', 1800, 'ACH / Bank transfer', 'Services (labor)', 'Bookkeeping Q1'],
-    [d(9, 12), 'Casey Morgan', 700, 'Check', 'Services (labor)', 'Bookkeeping Q3'],
-    [d(11, 25), 'Casey Morgan', 600, 'PayPal / Venmo / Stripe (business)', 'Services (labor)', 'Bookkeeping Q4'],
-    [d(5, 20), 'Brightline Marketing Inc.', 4000, 'ACH / Bank transfer', 'Services (labor)', 'Ad management'],
+    [d(3, 14), 'Jordan Rivera', 1500, 'ACH / Bank transfer', PAY_TYPES[0], 'Logo + brand kit'],
+    [d(3, 14), 'Jordan Rivera', 300, 'ACH / Bank transfer', PAY_TYPES[2], 'Branded packaging boxes (standalone goods)'],
+    [d(7, 2), 'Jordan Rivera', 1200, 'Check', PAY_TYPES[0], 'Website refresh'],
+    [d(10, 18), 'Jordan Rivera', 900, 'Zelle', PAY_TYPES[0], 'Holiday campaign'],
+    [d(4, 9), 'Casey Morgan', 1800, 'ACH / Bank transfer', PAY_TYPES[0], 'Bookkeeping Q1'],
+    [d(9, 12), 'Casey Morgan', 700, 'Check', PAY_TYPES[0], 'Bookkeeping Q3'],
+    [d(11, 25), 'Casey Morgan', 600, 'PayPal / Venmo / Stripe (business)', PAY_TYPES[0], 'Bookkeeping Q4'],
+    [d(5, 20), 'Brightline Marketing Inc.', 4000, 'ACH / Bank transfer', PAY_TYPES[0], 'Ad management'],
     [d(8, 8), 'Summit Legal Group PC', 2500, 'Check', 'Attorney – legal services', 'Contract review'],
-    [d(6, 3), 'Taylor Brooks', 850, 'Cash', 'Services (labor)', 'Event setup'],
-    [d(12, 2), 'Taylor Brooks', 400, 'Credit / debit card', 'Services (labor)', 'Event teardown'],
+    [d(6, 3), 'Taylor Brooks', 850, 'Cash', PAY_TYPES[0], 'Event setup'],
+    [d(12, 2), 'Taylor Brooks', 400, 'Credit / debit card', PAY_TYPES[0], 'Event teardown'],
   ];
   pay.getRange(2, 1, payments.length, 6).setValues(payments);
 }

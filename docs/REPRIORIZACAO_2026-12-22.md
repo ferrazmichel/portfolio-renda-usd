@@ -41,8 +41,8 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 
 | Produto | Preço | Janela | Status |
 |---|---|---|---|
-| **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | Script e anúncio prontos em [`products/etsy-1099-contractor-tracker/`](../products/etsy-1099-contractor-tracker/) |
-| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | Script e anúncio prontos em [`products/etsy-quarterly-tax-estimator/`](../products/etsy-quarterly-tax-estimator/) |
+| **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | Script revisado (Nível 1) + 45 testes (`products/tests/`) + link `/copy` público ativo; falta rodar `updateExistingSheet` e testar PDF do Muse em janela anônima |
+| **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | Script revisado (Nível 1) + 50 testes (`products/tests/`) + link `/copy` público ativo; falta rodar `updateExistingSheet`, conferir milhagem IRS 2027 e testar PDF em janela anônima |
 | Pacote A+B | US\$ 19,99 | — | Após B |
 | Depois de abril: produtos perenes (limpeza, HVAC job costing, Shopify profit) | US\$ 24–39 | ano todo | Backlog |
 
@@ -59,11 +59,11 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 - Preço: US\$ 3–5 por 1.000 lojas analisadas. Deploy via repositório Git no Apify Console (sem instalação local).
 - É a versão self-service da "lista curada" que as agências não responderam.
 - **Critério de corte:** < 10 usuários externos em 45 dias após publicação.
-- **Status 22/12:** código pronto em `us-public-data-actors/actors/shopify-store-tech-stack-audit` (commit `6ea03ea`), 6 testes passando e smoke test ao vivo OK (gorjana, allbirds, brooklinen, ruggable). Lê os Web Pixels da Shopify, então encontra IDs de Meta/GA4/Google Ads/Pinterest que detectores por script não veem. Cobra só lojas Shopify confirmadas (evento `store-analyzed`). Falta: `apify push` (PC de casa) e configurar monetização.
+- **Status 23/12:** código em `us-public-data-actors/actors/shopify-store-tech-stack-audit` (commit `0512808`), Actor criado na Apify (`XYzD9Ypf97YYT2nUk`, `0.0:GIT_REPO`), build `0.0.3` `SUCCEEDED`, privado e sem monetização. **Pendente (só após Etsy):** Michel rodar reteste do build `0.0.3` no Console Apify (Web Pixels intermitentes em `gorjana.com`), ajustar título na Apify e aprovar monetização PPE antes de tornar público.
 
 ### P3 — Ajustes rápidos e congelamento
 
-- **Status 22/12 (P3):** títulos/descrições reposicionados e bloco "teste em 1 clique + custo" no topo do README de 7 Actors (commit `20a6683` em `us-public-data-actors`). O Actor de 1099 ficou de fora até a matriz estadual ser auditada. Falta: rebuild na Apify e checar se o OSHA tem `DOL_API_KEY` configurada (sem ela, o usuário precisa da própria chave e desiste). Preço por consulta adiado: com uso ~0, preço não é o gargalo.
+- **Status 23/12 (P3):** READMEs e títulos sincronizados no Git (`bbdf073` em `us-public-data-actors`), mas os 8 Actors antigos seguem em `0.1:SOURCE_FILES` (Web IDE) no Console Apify — **não trocar fonte para GitHub nem sobrescrever até sincronizar integralmente as versões do Console**. Verificado via API (23/12): `osha-safety-compliance-mcp` **já possui `DOL_API_KEY` configurada**. O Actor de 1099 segue sem divulgação ativa até a matriz estadual ser auditada. Preço por consulta adiado.
 - **8 Actors atuais (374 visitas → 1 run):** o gargalo é a página. Renomear títulos/SEO para termos de busca ("API", "Scraper", "Leads"), colocar exemplo de input pronto para rodar no topo do README e cobrar por consulta (US\$ 0,02–0,05) em vez de por linha nos Actors de consulta pontual (HTS, 1099, EPA, OSHA). Depois disso, **congelar** — nenhum Actor novo de dados de governo.
 - **ShopPulse:** adicionar licença vitalícia US\$ 29–39 na Dodo; encerrar prospecção manual.
 - **HomeEnergyCalcs:** apenas corrigir erros factuais (botão de crédito solar de 30% encerrado após 2025, dados EIA defasados) e automatizar atualização das tarifas. Sem novas páginas nem divulgação.
@@ -82,9 +82,9 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 | Data | Entrega | Responsável |
 |---|---|---|
 | 22/12 | Script do produto A + textos do anúncio | Copilot ✅ |
-| 23–26/12 | Abrir loja Etsy + Payoneer (caminho crítico: aprovação) | Michel (Muse apoia) |
-| 27–30/12 | Rodar o script, revisar a planilha, gerar link `/copy`; construir produto B | Michel + Copilot |
-| 31/12–03/01 | PDF de entrega, 5–7 imagens, SEO dos 2 anúncios | Muse + Michel |
+| 23–26/12 | Abrir loja Etsy + Payoneer (caminho crítico; teto R\$ 107 autorizado) | Michel 🔄 (em andamento) |
+| 23–30/12 | Auditoria fiscal/fórmulas + 95 testes automatizados (`products/tests/`) + `updateExistingSheet` nos links `/copy` | Agente ✅ (código/testes) + Michel ⬜ (executar update) |
+| 23/12–03/01 | Receber 14 PNGs + 2 PDFs + links Canva do Muse, conferir prints pós-Nível 1 e testar PDFs em janela anônima | Muse + Agente + Michel 🔄 |
 | 04–05/01 | **Publicar produto A** | Michel (com ok) |
 | 06–08/01 | Publicar produto B | Michel (com ok) |
 | até 15/01 | Actor Shopify Tech Stack publicado | Copilot + Michel |

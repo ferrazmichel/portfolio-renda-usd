@@ -8,7 +8,9 @@
 4. O log mostra a URL da planilha criada no seu Drive. Conferir as abas e os casos de exemplo (tabela abaixo).
 5. Compartilhar a planilha como **"Qualquer pessoa com o link: Leitor"** e trocar o final da URL `/edit...` por **`/copy`**. Testar o link numa janela anônima.
 
-**Link de entrega (validado em 22/12/2026):** https://docs.google.com/spreadsheets/d/1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU/copy — não publicar fora do PDF de entrega.
+**Link de entrega (validado em 22/12/2026; permissão pública confirmada em 23/12/2026):** https://docs.google.com/spreadsheets/d/1YUbfys1zUD_AzSE_xBO6oeAmfmY5nyOLv4MLbEOqKkU/copy — não publicar fora do PDF de entrega.
+
+> **Para atualizar a planilha já compartilhada sem mudar o link `/copy`:** cole o novo `build_1099_tracker.gs` no projeto standalone e execute **`updateExistingSheet`** (em vez de `buildTracker`).
 
 Como o script é *standalone*, a planilha entregue não carrega código — o comprador não vê pedido de autorização.
 
@@ -16,7 +18,7 @@ Como o script é *standalone*, a planilha entregue não carrega código — o co
 
 | Contratado | Federal 1099-NEC? | Box 1 | Próxima ação |
 |---|---|---|---|
-| Jordan Rivera | YES – file 1099-NEC | $3,600 (materiais de $300 excluídos) | Issue 1099-NEC by Feb 1, 2027 |
+| Jordan Rivera | YES – file 1099-NEC | $3,600 (mercadoria avulsa de $300 excluída) | Issue 1099-NEC by Feb 1, 2027 |
 | Casey Morgan | YES – file 1099-NEC | $2,500 (PayPal de $600 excluído) | Request W-9 now (exposição $600) |
 | Brightline Marketing Inc. | Exempt – corporation | — | Keep W-9 on file |
 | Summit Legal Group PC | YES – attorney fees | $2,500 | Issue 1099-NEC by Feb 1, 2027 |
@@ -39,14 +41,14 @@ Como o script é *standalone*, a planilha entregue não carrega código — o co
 > This Google Sheets tracker does more than add up payments. It applies the rules most templates skip:
 >
 > ✔ New 2026 federal threshold ($2,000) built in — editable for future years
-> ✔ Excludes card, PayPal, Venmo and Stripe payments (reported by the processor on Form 1099-K)
-> ✔ Excludes separately invoiced materials, rent and reimbursements
-> ✔ Flags corporations as exempt — except attorney legal fees
+> ✔ Excludes card, PayPal, Venmo and Stripe business payments (covered by Form 1099-K / IRC §6050W rules)
+> ✔ Excludes standalone merchandise/goods (not incidental to a service), rent (1099-MISC) and adequately accounted-for reimbursements
+> ✔ Flags corporations as exempt — except attorney legal fees — and separates foreign contractors (W-8BEN)
 > ✔ W-9 status for every contractor, with a ready-to-send request email and follow-up
 > ✔ Estimates 24% backup withholding exposure when a W-9 is missing
 > ✔ Optional state threshold field to flag contractors to check for state filing
 > ✔ Dashboard: forms to file, missing W-9s, total Box 1, days until the deadline
-> ✔ 1099 Summary tab with Box 1 amounts ready for IRS IRIS (free e-file) or your filing service
+> ✔ 1099 Summary tab with Box 1 amounts ready for IRS IRIS (requires TCC — apply early) or your e-file service
 >
 > WHAT YOU GET
 > • 1 PDF with your instant-copy link (Google account required, free)

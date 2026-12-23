@@ -4,7 +4,9 @@
 
 Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.md`](../etsy-1099-contractor-tracker/LISTING.md)), usando um **novo projeto** em script.google.com com o conteúdo de [`build_quarterly_tax_tracker.gs`](build_quarterly_tax_tracker.gs) e executando `buildTracker`.
 
-**Link de entrega (validado em 22/12/2026):** https://docs.google.com/spreadsheets/d/13Q0qfiYwz6dsnCTMEwY1NwCTatIAilQNMij43eITZU4/copy — não publicar fora do PDF de entrega.
+**Link de entrega (validado em 22/12/2026; permissão pública confirmada em 23/12/2026):** https://docs.google.com/spreadsheets/d/13Q0qfiYwz6dsnCTMEwY1NwCTatIAilQNMij43eITZU4/copy — não publicar fora do PDF de entrega.
+
+> **Para atualizar a planilha já compartilhada sem mudar o link `/copy`:** cole o novo `build_quarterly_tax_tracker.gs` no projeto standalone e execute **`updateExistingSheet`** (em vez de `buildTracker`).
 
 **Valores esperados com os dados de exemplo (conferência):**
 
@@ -14,6 +16,7 @@ Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.m
 | Schedule C Summary | Linha 9 (carro, 168 milhas × $0,76) | $127.68 |
 | Schedule C Summary | Linha 24b (refeição $86 a 50%) | $43.00 |
 | Schedule C Summary | Linha 28 / 31 | $4,206.67 / $17,793.33 |
+| Schedule C Summary | Not deductible / personal (referência) | $120.00 |
 | Quarterly Taxes | Self-employment tax (lucro projetado $52.000) | $7,347 |
 | Quarterly Taxes | Federal income tax (12%) | $5,799 |
 | Quarterly Taxes | Required annual (safe harbor de $6.200 < 90% de $13.147) | $6,200 |
@@ -38,12 +41,13 @@ Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.m
 > Stop guessing how much to set aside. This Google Sheets tracker turns your income, expenses and business miles into Schedule C totals, a set-aside percentage and four quarterly payment amounts — with the due dates already filled in.
 >
 > ✔ Quarterly estimated tax calculator based on IRS Form 1040-ES rules
-> ✔ Penalty-safe amounts: the smaller of 90% of this year's tax or 100%/110% of last year's
+> ✔ Safe-harbor estimate: the smaller of 90% of this year's tax or 100%/110% of last year's (and $0 federal estimate if expected balance is under $1,000)
+> ✔ Handles side-hustlers with W-2 jobs (optional fields for tax & withholding on other income)
 > ✔ Self-employment tax (15.3%) with the 2027 Social Security wage base built in
 > ✔ Expenses mapped to Schedule C lines — your summary is ready for tax time
 > ✔ Business meals at 50%, mileage log with the IRS standard rate, simplified home office
 > ✔ 2027 due dates included: Apr 15, Jun 15, Sep 15, 2027 and Jan 18, 2028
-> ✔ Payment tracker with status: Upcoming, Due in X days, Paid, Overdue
+> ✔ Payment tracker with status: Upcoming, Due in X days, Due today, Paid, Partially paid, Overdue
 > ✔ Dashboard with monthly income vs. expenses chart
 > ✔ Track 1099-NEC and 1099-K income so nothing is missed
 >
@@ -51,7 +55,7 @@ Mesmo procedimento do produto A (ver [`../etsy-1099-contractor-tracker/LISTING.m
 > • 1 PDF with your instant-copy link (Google account required, free)
 > • 8 tabs: Start Here, Dashboard, Income, Expenses, Mileage, Schedule C Summary, Quarterly Taxes, Settings
 > • Sample data from a freelance designer so you see how it works — delete it in seconds
-> • Works for tax year 2026 too (change the year and dates in Settings)
+> • Works for tax year 2026 too (update the year, dates, mileage rate and 2026 Social Security wage base in Settings)
 >
 > WORKS WITH: Google Sheets (free). You can download it as Excel, but formulas are built and tested for Google Sheets.
 >
