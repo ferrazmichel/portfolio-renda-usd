@@ -43,7 +43,7 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 |---|---|---|---|
 | **A. 2026 1099-NEC Contractor Tracker & W-9 Kit** — título mira *1099 contractor spreadsheet* | US\$ 12,99 (subir após 5 avaliações) | até **01/02/2027** (31/01 cai num domingo) | 🟢 **Publicado em 23/12** (`listing/4647045589`, loja `TaxSheetStudioCo`) |
 | **B. Quarterly Tax Estimator + Schedule C Bookkeeping** — título mira *quarterly tax estimator* | US\$ 12,99–14,99 | até 15/04/2027 (estimado Q4/2026 vence 15/01/2027) | 🟢 **Publicado em 23/12** (`listing/4647039170`, loja `TaxSheetStudioCo`; atualizar milhagem 2027 quando IRS publicar) |
-| Pacote A+B | US\$ 19,99 | — | PDF combinado, capa 2000×2000 (`v2-final/Bundle-AB/`) e anúncio prontos em [`products/etsy-bundle-ab/LISTING.md`](../products/etsy-bundle-ab/LISTING.md); falta teste anônimo do PDF e publicar |
+| Pacote A+B | US\$ 19,99 | — | 🟢 **Publicado em 23/12** (`listing/4647149028`, loja `TaxSheetStudioCo`; PDF 2-em-1 testado em janela anônima ✅) |
 | Depois de abril: produtos perenes (limpeza, HVAC job costing, Shopify profit) | US\$ 24–39 | ano todo | Backlog |
 
 - **Diferencial:** regras que planilhas genéricas ignoram — exclusão de cartão/PayPal (1099-K), materiais, aluguel; corporações isentas exceto honorários advocatícios; status de W-9 com e-mail pronto; exposição de 24% de backup withholding; contagem regressiva até 01/02/2027. O limite de US\$ 2.000 é requisito mínimo, não diferencial.
@@ -85,8 +85,8 @@ Michel **não é servidor público**: tem contrato **PJ** com a SEFAZ-ES. Não h
 | 23/12 | Abrir loja Etsy + Payoneer (caminho crítico; teto R\$ 107 autorizado) | Michel ✅ |
 | 23/12 | Auditoria fiscal/fórmulas Nível 1 + 95 testes + `updateExistingSheet` nos 2 links `/copy` | Agente + Michel ✅ |
 | 23/12 | Pacote `v2-final` (2 PDFs com botão real + 14 PNGs 2000×2000) + links Canva + teste dos 2 PDFs em janela anônima | Agente + Muse + Michel ✅ |
-| 23/12 | **Publicar Produto A e Produto B** na loja `TaxSheetStudioCo` + **Actor Shopify** na Apify Store (PPE US\$ 4/1k) | Michel + Agente ✅ |
-| 23–26/12 | Testar PDF do **Pacote A+B** em janela anônima e publicar (US\$ 19,99); Muse prepara rascunhos de divulgação (Pinterest Share & Save + post técnico Web Pixels) sem publicar sem OK | Michel + Muse |
+| 23/12 | **Publicar Produto A, Produto B e Pacote A+B** na loja `TaxSheetStudioCo` + **Actor Shopify** na Apify Store (PPE US\$ 4/1k) | Michel + Agente ✅ |
+| 23–26/12 | Muse ajusta 3 pontos em `divulgacao-enxuta-2026-12-23.md` e publica Dev.to (Actor Shopify) + 9 pins Pinterest (Share & Save, 3/dia) após OK; Reddit só após checar desbloqueio em 26/12 | Muse + Michel |
 | 28–30/12 | **Muse checa no e-mail:** aprovação final Payoneer (3–5 dias úteis) + anúncio IRS da taxa de milhagem 2027 (para rodar `updateExistingSheet` no Produto B) | Muse + Michel |
 | 02–04/01 | Decisão sobre teste de Etsy Ads (US\$ 1–2/dia) com ~10 dias de dados orgânicos + Payoneer aprovada | Michel + Muse |
 | 13/01 | Revisão 21 dias Etsy (critério < 300 visualizações por anúncio) | Muse + Michel |

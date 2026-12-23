@@ -20,6 +20,7 @@
 
 ## 2. Anúncio Etsy
 
+- **Status:** 🟢 **Publicado em 23/12/2026** na loja `TaxSheetStudioCo` — https://www.etsy.com/listing/4647149028/2026-2027-small-business-tax-spreadsheet (PDF 2-em-1 testado em janela anônima ✅).
 - **Preço:** **`19.99` USD** · **Quantidade:** `999` · **Categoria:** `Modelos de contabilidade` → **`Digital`** · **Renovação:** `Automática` · **Destacar anúncio:** Ligado · **Como se faz:** `Fui eu` → `Um produto acabado` → `Com um gerador de IA`.
 
 **Título (14 palavras, 0 repetições, 113/140 caracteres):**
